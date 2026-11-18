@@ -38,3 +38,20 @@
    - 재시도 시 plan이 누락된 1개만 생성하는 것 확인 (`R1-93_plan-retry-1-to-add.png`)
 3. 관리 EC2에서 `snap install aws-cli` 시간 초과 (snapcraft.io 응답 지연)
    → AWS 공식 설치 파일(awscli-exe-linux-x86_64.zip)로 설치
+
+## R2 — Suricata 관문 (진행 중)
+
+| 번호 | 날짜 | 내용 | 결과 |
+|---|---|---|---|
+| R2-00 | 2026-11-19 | Suricata 카드·포워딩 초기 상태 (`R2-00_suricata-nic-forward-off.png`) | 카드 ens5, 기본 경로 10.27.10.1, ip_forward=0 |
+| R2-00b | 2026-11-19 | IP 포워딩·NAT 설정 명령 실행 화면 (`R2-00b_nat-setup-commands.png`) | sysctl 1, MASQUERADE·FORWARD 추가 |
+| R2-01 | 2026-11-19 | Web·OpenSearch 나가는 IP (`R2-01_egress-ip-is-suricata-eip.png`) | 둘 다 Suricata EIP → 이그레스 단일 관문 |
+| R2-02a | 2026-11-19 | (재현) 출발지 제한 없는 DNAT 규칙 추가 (`R2-02a_repro-buggy-dnat-added.png`) | 08-21 버그 버전 그대로 |
+| R2-02 | 2026-11-19 | 임시 웹서버 로그 전후 비교 (`R2-02_dnat-src-ip-before-after-fix.png`) | 15:24:47 `10.27.10.187`(수정 전) → 15:27:26 `14.37.x.x`(수정 후, 실제 접속자 IP) |
+
+### R2 중 발견한 문제 — MASQUERADE 범위 (재구현에서 새로 드러남)
+- **증상:** 외부 → Suricata EIP:80 → DNAT → Web 접속은 되지만, Web에 찍힌 출발지가 실제 접속자 IP가 아니라 Suricata(10.27.10.187) (`R2-91_found-src-ip-masqueraded.png`)
+- **원인:** 당시 구축 로그(08-18)의 `-o ens5 -j MASQUERADE`는 출발지 제한이 없음. Suricata는 카드가 하나라서 DNAT된 인바운드 패킷도 ens5로 나가고, 같은 규칙에 걸려 출발지가 바뀜. 이대로면 Nginx `src_ip`가 전부 Suricata IP가 되어 공격자를 구분할 수 없음
+- **해결:** `-s 10.27.0.0/16 ! -d 10.27.0.0/16 -o ens5 -j MASQUERADE` — 내부에서 출발해 외부로 나가는 트래픽만 마스커레이딩 (`R2-92_fix-masquerade-scoped.png`)
+- **확인:** 인바운드는 실제 IP 보존(R2-02), 이그레스는 여전히 Suricata EIP (`R2-93_egress-still-ok-after-fix.png`)
+- **참고:** 당시에도 08-21에 "Nginx 로그에 실제 공격자 IP 반영 확인"으로 기록돼 있으나, 그 사이 규칙을 어떻게 바꿨는지는 문서에 없음
