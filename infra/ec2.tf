@@ -74,7 +74,7 @@ resource "aws_instance" "mgmt" {
 
 resource "aws_instance" "search" {
   ami                    = data.aws_ami.ubuntu.id
-  instance_type          = "t3.medium" # OpenSearch는 메모리가 필요해서 4GB
+  instance_type          = "c7i-flex.large" # OpenSearch는 메모리 4GB 필요. 무료 플랜은 t3.medium 불가(free-tier-eligible만 허용)
   subnet_id              = aws_subnet.this["search"].id
   private_ip             = "10.27.40.41" # thresholds.py 허용목록과 같은 IP
   vpc_security_group_ids = [aws_security_group.search.id]
