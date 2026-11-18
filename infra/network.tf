@@ -12,6 +12,11 @@ locals {
     web      = "via_suricata"
     search   = "via_suricata"
   }
+  # 서브넷별 가용 영역 예외. 기본은 var.az(2a).
+  # search: OpenSearch용 c7i-flex.large가 2a에 없음(2b·2d만 제공, 2026-11-18 확인) → 2b
+  subnet_az = {
+    search = "ap-northeast-2b"
+  }
 }
 
 resource "aws_vpc" "main" {
@@ -30,7 +35,7 @@ resource "aws_subnet" "this" {
   for_each          = local.subnets
   vpc_id            = aws_vpc.main.id
   cidr_block        = each.value
-  availability_zone = var.az
+  availability_zone = lookup(local.subnet_az, each.key, var.az)
   tags              = { Name = "kdt-${each.key}" }
 }
 
