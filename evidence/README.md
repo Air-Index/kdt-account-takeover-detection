@@ -55,3 +55,17 @@
 - **해결:** `-s 10.27.0.0/16 ! -d 10.27.0.0/16 -o ens5 -j MASQUERADE` — 내부에서 출발해 외부로 나가는 트래픽만 마스커레이딩 (`R2-92_fix-masquerade-scoped.png`)
 - **확인:** 인바운드는 실제 IP 보존(R2-02), 이그레스는 여전히 Suricata EIP (`R2-93_egress-still-ok-after-fix.png`)
 - **참고:** 당시에도 08-21에 "Nginx 로그에 실제 공격자 IP 반영 확인"으로 기록돼 있으나, 그 사이 규칙을 어떻게 바꿨는지는 문서에 없음
+| R2-03 | 2026-11-19 | (재현) Web → 443 성공 / 80 타임아웃 (`R2-03_repro-443-ok-80-timeout.png`) | 301 / 000 — 80번만 막힘 (08-21 증상과 동일) |
+| R2-04 | 2026-11-19 | (재현) 수정 전 PREROUTING 카운터 (`R2-04_repro-dnat-counter-increases.png`) | source 0.0.0.0/0, Web의 80 요청 후 pkts 2→3 |
+| R2-05 | 2026-11-19 | (재현) conntrack (`R2-05_repro-conntrack-reply-to-self.png`) | dst=1.1.1.1 요청의 응답 상대가 10.27.20.185(Web 자신), SYN_SENT·UNREPLIED, curl exit 28 |
+| R2-06 | 2026-11-19 | DNAT 수정 + 확인 (`R2-06_fix-dnat-scoped-and-verified.png`) | source `!10.27.0.0/16`, 아웃바운드 80 → 301, 인바운드 정상, 실제 IP 유지 |
+| R2-07 | 2026-11-19 | iptables 영구 저장 (`R2-07_iptables-saved-rules-v4.png`) | rules.v4에 수정본 DNAT·MASQUERADE·FORWARD 3줄 |
+| R2-08 | 2026-11-19 | suricata.yaml 변경 + 룰 로드 (`R2-08a_suricata-yaml-configured.png`, `R2-08_suricata-11-rules-loaded.png`, `R2-08_suricata-rules-loaded.txt`) | HOME_NET 10.27.0.0/16, af-packet ens5, local.rules만 → 11 rules loaded, 0 failed |
+| R2-09 | 2026-11-19 | 관리자 로그인 실패 12회 → alert (`R2-09_alerts-1000404-1000101.png`) | 1000404(admin04 식별) 1건, 1000101(로그인 반복) 2건 |
+
+### R2 관찰 — 단일 NIC 관문에서 인바운드가 두 번 보임
+- 로그인 요청 12건이 eve.json `http` 이벤트로 **24건**: dest `10.27.10.187`(DNAT 전) 12건 + dest `10.27.20.185`(DNAT 후) 12건 (15:42:00~10 jq 집계)
+- Suricata가 카드 하나(ens5)로 들어오는 패킷과 Web으로 전달되는 패킷을 둘 다 봄 → flow가 2개로 잡힘
+- 영향: `1000101`(by_src, 60초 11회 threshold)이 두 flow를 합쳐 세므로 **실제로는 약 6번째 요청에서 발화**하고 alert도 dest만 다른 2건 / 대시보드 alert·http 건수 2배
+- 탐지 판정 영향 없음: 계정 데몬은 Nginx 로그(1요청 1건)로 실패 횟수를 셈. Suricata alert는 계정 식별(1000401~406)에만 쓰고, 이 룰들은 30초 1회 limit라 중복 영향 없음
+- 개선 후보(이후 단계): 인바운드 룰 목적지를 Web(10.27.20.185)으로 한정하거나 BPF로 한쪽만 보게 해 이중 계측 제거 → 효과를 수치로 비교
