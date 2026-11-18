@@ -1,0 +1,16 @@
+[Unit]
+Description=KDT Team07 Upload Detect - File Upload Validation Bypass Detection & Auto Block
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/kdt-detect
+ExecStart=/bin/bash /home/ubuntu/kdt-detect/run_upload_detect.sh
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/ubuntu/kdt-detect/logs/upload_detect_stdout.log
+StandardError=append:/home/ubuntu/kdt-detect/logs/upload_detect_stderr.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,24 @@
+{
+  "_readme": "이 시스템이 보는 모든 로그의 위치를 여기 한 곳에만 적습니다. 코드에서 로그 경로를 바꿀 일이 있으면 .py 파일이 아니라 이 파일만 고치면 됩니다. source_path는 실제 EC2 위의 원본 로그 파일 경로(참고용 — Fluent Bit이 읽어서 OpenSearch로 보내므로 Python이 직접 읽지는 않음), opensearch_index는 Python이 실제로 조회하는 인덱스명입니다.",
+
+  "logs": {
+    "nginx_access": {
+      "_desc": "Web EC2의 Nginx 접근 로그 — 계정 탈취/브루트포스 탐지의 주 로그원",
+      "source_path": "/var/log/nginx/access.log",
+      "opensearch_index": "nginx-access"
+    },
+    "suricata_eve": {
+      "_desc": "Suricata EC2의 EVE JSON — 네트워크1(리버스쉘→C2) 탐지의 주 로그원",
+      "source_path": "/var/log/suricata/eve.json",
+      "opensearch_index": "suricata-eve"
+    },
+    "response_log": {
+      "_desc": "자동 대응(차단/롤백) 실행 결과를 남기는 증적 로그. 관리 EC2 로컬 파일.",
+      "local_path": "logs/response.log"
+    },
+    "forensics_log": {
+      "_desc": "네트워크1 시나리오에서 즉시격리 등급일 때 남기는 포렌식 메모. 관리 EC2 로컬 파일.",
+      "local_path": "logs/forensics.log"
+    }
+  }
+}

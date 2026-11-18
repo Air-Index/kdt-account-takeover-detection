@@ -1,0 +1,25 @@
+# =====================================================================
+# KDT 7조 럭키세븐 — Suricata 커스텀 룰 (/var/lib/suricata/rules/local.rules)
+# 계정 로그인 속도 · 계정층 식별 · 리버스쉘/C2 아웃바운드
+# (캡처 전사본 — 바이트 정확본은 서버 원본으로 교체 가능)
+# =====================================================================
+
+# --- 계정: 로그인 브루트포스 속도 신호 (단독 차단 아님; Python이 상관·판정) ---
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"KDT Login Brute Force"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/rest/user/login"; threshold:type threshold, track by_src, count 11, seconds 60; classtype:attempted-recon; sid:1000101; rev:1;)
+
+# === 네트워크1: 리버스 쉘 / C2 아웃바운드 탐지 (sid 1000201~, thresholds.SHELL_SIGNATURES와 정합) ===
+alert tcp 10.27.20.0/24 any -> $EXTERNAL_NET any (msg:"KDT Reverse Shell /bin/sh Outbound"; flow:established,to_server; content:"/bin/sh"; nocase; classtype:trojan-activity; priority:1; sid:1000201; rev:1;)
+alert tcp 10.27.20.0/24 any -> $EXTERNAL_NET any (msg:"KDT Reverse Shell /bin/bash Outbound"; flow:established,to_server; content:"/bin/bash"; nocase; classtype:trojan-activity; priority:1; sid:1000202; rev:1;)
+alert tcp 10.27.20.0/24 any -> $EXTERNAL_NET any (msg:"KDT Reverse Shell bash -i Outbound"; flow:established,to_server; content:"bash -i"; nocase; classtype:trojan-activity; priority:1; sid:1000203; rev:1;)
+
+# === 네트워크1: 행위 기반 - 비정상 포트 아웃바운드 연결 시도 (handshake/암호화 무관) ===
+# 정상 아웃바운드는 80/443(패키지·OpenSearch)뿐 → 그 외 포트로 나가는 신규 연결은 이상 신호
+alert tcp 10.27.20.0/24 any -> $EXTERNAL_NET ![80,443] (msg:"KDT Suspicious Outbound Non-Standard Port (Reverse Shell Behavior)"; flow:to_server; flags:S; threshold:type limit, track by_src, count 1, seconds 10; classtype:trojan-activity; priority:1; sid:1000210; rev:1;)
+
+# ===== 계정층 (로그인 본문 이메일 매칭, SID 1000401~) =====
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"KDT Honeytoken Login: honey01@kdt.local"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/rest/user/login"; http.request_body; content:"honey01@kdt.local"; nocase; threshold:type limit, track by_src, count 1, seconds 30; classtype:policy-violation; sid:1000401; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"KDT Admin Login: admin02@kdt.local"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/rest/user/login"; http.request_body; content:"admin02@kdt.local"; nocase; threshold:type limit, track by_src, count 1, seconds 30; classtype:policy-violation; sid:1000402; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"KDT Admin Login: admin03@kdt.local"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/rest/user/login"; http.request_body; content:"admin03@kdt.local"; nocase; threshold:type limit, track by_src, count 1, seconds 30; classtype:policy-violation; sid:1000403; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"KDT Admin Login: admin04@kdt.local"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/rest/user/login"; http.request_body; content:"admin04@kdt.local"; nocase; threshold:type limit, track by_src, count 1, seconds 30; classtype:policy-violation; sid:1000404; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"KDT Dormant Login: dormant01@kdt.local"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/rest/user/login"; http.request_body; content:"dormant01@kdt.local"; nocase; threshold:type limit, track by_src, count 1, seconds 30; classtype:policy-violation; sid:1000405; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"KDT Dormant Login: dormant02@kdt.local"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/rest/user/login"; http.request_body; content:"dormant02@kdt.local"; nocase; threshold:type limit, track by_src, count 1, seconds 30; classtype:policy-violation; sid:1000406; rev:1;)

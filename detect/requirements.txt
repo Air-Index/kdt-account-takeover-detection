@@ -1,0 +1,5 @@
+# kdt-detect 실행 의존성 (코드 import에서 역산 — 서버 원본 requirements.txt와 버전 대조 권장)
+boto3
+opensearch-py
+python-dotenv
+urllib3

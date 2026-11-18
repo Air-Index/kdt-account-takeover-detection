@@ -1,0 +1,22 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.plan
+crash.log
+
+# 비밀값
+.env
+*.pem
+*.key
+kdt-rebuild
+kdt-rebuild.pub
+
+# 증적 원본(마스킹 전) — 포트폴리오용 사본만 따로 관리
+evidence/raw/
+
+# 기타
+__pycache__/
+*.pyc

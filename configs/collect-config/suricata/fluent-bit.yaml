@@ -1,0 +1,30 @@
+# Suricata EC2 (10.27.10.187) — eve.json → OpenSearch suricata-eve
+# ※ 엔드포인트·비번 마스킹. grep 필터로 event_type alert|fileinfo|flow만 통과(노이즈 제거 + 업로드 fileinfo 포함).
+service:
+  flush: 5
+  log_level: info
+  parsers_file: parsers.conf
+pipeline:
+  inputs:
+    - name: tail
+      path: /var/log/suricata/eve.json
+      tag: suricata.eve
+      parser: json
+  filters:
+    - name: grep
+      match: suricata.*
+      regex: 'event_type ^(alert|fileinfo|flow)$'
+    - name: modify
+      match: suricata.*
+      copy: timestamp @timestamp
+  outputs:
+    - name: opensearch
+      match: suricata.*
+      host: <OPENSEARCH_VPC_ENDPOINT>
+      port: 443
+      tls: on
+      tls.verify: off
+      http_user: kdt-T07
+      http_passwd: <MASKED_IN_ENV>
+      index: suricata-eve
+      suppress_type_name: on
