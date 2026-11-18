@@ -2,6 +2,17 @@
 
 > 원본 캡처는 `evidence/raw/`(커밋 안 됨). 포트폴리오에는 계정 ID·공인 IP·NACL ID를 가린 사본을 쓴다.
 
+## R0 — 계정 준비 (보안·비용 통제)
+
+| 번호 | 날짜 | 내용 | 포트폴리오 쓰임 |
+|---|---|---|---|
+| R0-01 | 2026-11-18 | 무료 플랜 크레딧·월별 비용 (`R0-01_credits-and-cost.png`) | 비용 제약 조건 (크레딧 $133.86, 12-17 종료) |
+| R0-02 | 2026-11-18 | 루트 계정 MFA 2개(패스키·보안 키) (`R0-02_root-mfa-passkey.png`) ⚠️ 이메일·계정 ID 가릴 것 | 계정 보안 기본기 |
+| R0-03 | 2026-11-18 | Identity Center 활성화 화면의 "조직 생성 시 크레딧 즉시 만료" 경고 (`R0-03_identity-center-credit-warning.png`) | 진행 전 경고를 읽고 IAM 사용자로 방향 전환한 판단 근거 |
+| R0-04 | 2026-11-18 | 작업용 IAM 사용자 `kdt-admin` 정책 연결 (`R0-04_iam-user-admin-policy.png`) | 루트 대신 작업 계정 분리 |
+| R0-05 | 2026-11-18 | 월 $20 비용 예산 + 85%·100%·예측 알림 (`R0-05_budget-monthly-20usd.png`) ⚠️ 이메일 가릴 것 | 비용 가드레일 |
+| R0-06 | 2026-11-18 | 예산 고급 옵션 — Credit·Refund 제외 필터 (`R0-06_budget-advanced-options.png`) | 크레딧에 가려지지 않는 실사용량 기준 알림 |
+
 ## R1 — 인프라 토대
 
 | 번호 | 날짜 | 내용 | 결과 | 명령/위치 |
@@ -24,5 +35,6 @@
    → 무료 플랜 허용 종류 조회 후 `c7i-flex.large`(4GB)로 변경 (커밋 46d56e8)
 2. `c7i-flex.large` 생성 실패 — `Unsupported ... Availability Zone (ap-northeast-2a)` (`R1-92_error-az-unsupported.png`)
    → 제공 영역 조회(2b·2d) 후 search 서브넷만 2b로 이동 (커밋 5120a0e)
+   - 재시도 시 plan이 누락된 1개만 생성하는 것 확인 (`R1-93_plan-retry-1-to-add.png`)
 3. 관리 EC2에서 `snap install aws-cli` 시간 초과 (snapcraft.io 응답 지연)
    → AWS 공식 설치 파일(awscli-exe-linux-x86_64.zip)로 설치
