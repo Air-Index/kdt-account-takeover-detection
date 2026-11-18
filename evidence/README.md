@@ -39,7 +39,7 @@
 3. 관리 EC2에서 `snap install aws-cli` 시간 초과 (snapcraft.io 응답 지연)
    → AWS 공식 설치 파일(awscli-exe-linux-x86_64.zip)로 설치
 
-## R2 — Suricata 관문 (진행 중)
+## R2 — Suricata 관문 (완료 2026-11-19)
 
 | 번호 | 날짜 | 내용 | 결과 |
 |---|---|---|---|
@@ -62,6 +62,8 @@
 | R2-07 | 2026-11-19 | iptables 영구 저장 (`R2-07_iptables-saved-rules-v4.png`) | rules.v4에 수정본 DNAT·MASQUERADE·FORWARD 3줄 |
 | R2-08 | 2026-11-19 | suricata.yaml 변경 + 룰 로드 (`R2-08a_suricata-yaml-configured.png`, `R2-08_suricata-11-rules-loaded.png`, `R2-08_suricata-rules-loaded.txt`) | HOME_NET 10.27.0.0/16, af-packet ens5, local.rules만 → 11 rules loaded, 0 failed |
 | R2-09 | 2026-11-19 | 관리자 로그인 실패 12회 → alert (`R2-09_alerts-1000404-1000101.png`) | 1000404(admin04 식별) 1건, 1000101(로그인 반복) 2건 |
+| R2-10 | 2026-11-19 | Web → 1.1.1.1:4444 연결 시도 (`R2-10_alert-1000210-egress-single.png`) | 1000210 1건, src 10.27.20.185 (Web 서브넷 제한 룰이라 NAT 후 패킷은 미매칭) |
+| R2-11 | 2026-11-19 | (재현) NAT 중복 alert (`R2-11_repro-nat-duplicate-alerts.png`) | 임시 룰 1999210(`$HOME_NET`)은 SYN마다 src 10.27.20.185·10.27.10.187 2건씩, 현재 룰 1000210은 1건 → 08-25 "원본 IP 유실" 오해의 정체. 임시 룰은 삭제(11 rules 복귀) |
 
 ### R2 관찰 — 단일 NIC 관문에서 인바운드가 두 번 보임
 - 로그인 요청 12건이 eve.json `http` 이벤트로 **24건**: dest `10.27.10.187`(DNAT 전) 12건 + dest `10.27.20.185`(DNAT 후) 12건 (15:42:00~10 jq 집계)
