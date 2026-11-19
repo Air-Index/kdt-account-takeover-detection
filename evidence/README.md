@@ -82,5 +82,8 @@
 | R3-05 | 2026-11-19 | 계정 30개 자동 생성 서비스 (`R3-05_seed-30-accounts-created.png`) | `kdt-seed.service` 실행: user01~24·admin02~04·dormant01~02·honey01 모두 201 → 생성 30 / 이미 있음 0 / 실패 0. 서비스 enabled(부팅 시 재실행). 시드 요청은 127.0.0.1:3000 직접 → access.log에 `/api/Users` 0줄(탐지 로그 오염 없음) |
 | R3-06 | 2026-11-19 | 엔드포인트 점검 (`R3-06_smoke-endpoints.txt`, 첫 실행 캡처 `R3-06_smoke-endpoints-first-run.png` ⚠️ 토큰 노출 — 포트폴리오에 쓰지 않음) | 20.4.0-SNAPSHOT에서 탐지 코드가 가정한 경로 모두 동작: 로그인 401/토큰, `/api/Users` 401/200, order-history 403(경로 존재, 일반 고객 권한이라 거부 — 404 아님), change-password 401, file-upload 204 → R5에서 경로 수정 불필요 |
 
+| R3-07 | 2026-11-19 | Web 재부팅 후 자동 복구 (`R3-07_reboot-auto-recovery.txt`) | 손대지 않고 컨테이너 Up, DB 초기화 후 계정 30개 자동 재생성(부팅 후 약 22초), admin04 로그인 200, 외부 EIP 접속 200. 당시 일일보고서의 "재기동 소실"(컨테이너 수동 시작·계정 재생성) 해소. 부팅 직후 약 20초는 Juice Shop 준비 전이라 502 |
+
 ### R3 중 고친 점
 - 점검 스크립트가 로그인 토큰(JWT) 전체를 화면에 출력함 — `${TOKEN:+토큰 받음}${TOKEN:-실패}`에서 토큰이 있으면 뒤쪽이 토큰 값으로 펼쳐짐. 토큰 길이만 출력하도록 수정 후 재실행
+- 가이드 7단계의 계정 생성 결과 추출이 `tail -1`이라 systemd 종료 메시지("Finished ...")를 집어옴 → `grep "^== "`로 수정
