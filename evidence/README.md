@@ -78,10 +78,10 @@
 |---|---|---|---|
 | R3-01 | 2026-11-19 | Juice Shop 컨테이너 (`R3-01_juice-shop-container.txt`) | Up, `127.0.0.1:3000->3000/tcp`(외부 직접 접근 불가), 재시작 정책 `unless-stopped`, 버전 **20.4.0-SNAPSHOT**(이미지 877fc77b12d7). 프로젝트 당시 버전은 문서에 기록 없음 → 6단계 엔드포인트 점검으로 호환 확인 |
 | R3-02 | 2026-11-19 | Nginx 설치·설정 적용 (`R3-02_nginx-config-test-ok.png`) | `nginx -t` syntax ok / test successful. 활성 사이트는 kdt-juice-shop 하나(default 제거). 로컬 프록시 확인 `<title>OWASP Juice Shop</title>`, access.log 첫 줄이 json_analytics 형식 |
+| R3-03 | — | 브라우저로 EIP 접속한 Juice Shop 첫 화면 | ⏳ 캡처 대기 |
 | R3-04 | 2026-11-19 | 외부 로그인 실패 → Nginx JSON 로그 (`R3-04_nginx-json-log-real-src-ip.png`) ⚠️ 집 IP 가릴 것 | PC에서 EIP로 POST /rest/user/login → 401. access.log에 `src_ip` = 실제 접속자(집) IP, `request_uri` `/rest/user/login`, `status` 401, `request_length` 194. 이메일·비밀번호(요청 본문) 기록 없음. jq가 줄마다 JSON으로 파싱 |
 | R3-05 | 2026-11-19 | 계정 30개 자동 생성 서비스 (`R3-05_seed-30-accounts-created.png`) | `kdt-seed.service` 실행: user01~24·admin02~04·dormant01~02·honey01 모두 201 → 생성 30 / 이미 있음 0 / 실패 0. 서비스 enabled(부팅 시 재실행). 시드 요청은 127.0.0.1:3000 직접 → access.log에 `/api/Users` 0줄(탐지 로그 오염 없음) |
 | R3-06 | 2026-11-19 | 엔드포인트 점검 (`R3-06_smoke-endpoints.txt`, 첫 실행 캡처 `R3-06_smoke-endpoints-first-run.png` ⚠️ 토큰 노출 — 포트폴리오에 쓰지 않음) | 20.4.0-SNAPSHOT에서 탐지 코드가 가정한 경로 모두 동작: 로그인 401/토큰, `/api/Users` 401/200, order-history 403(경로 존재, 일반 고객 권한이라 거부 — 404 아님), change-password 401, file-upload 204 → R5에서 경로 수정 불필요 |
-
 | R3-07 | 2026-11-19 | Web 재부팅 후 자동 복구 (`R3-07_reboot-auto-recovery.txt`) | 손대지 않고 컨테이너 Up, DB 초기화 후 계정 30개 자동 재생성(부팅 후 약 22초), admin04 로그인 200, 외부 EIP 접속 200. 당시 일일보고서의 "재기동 소실"(컨테이너 수동 시작·계정 재생성) 해소. 부팅 직후 약 20초는 Juice Shop 준비 전이라 502 |
 
 ### R3 중 고친 점
