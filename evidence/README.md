@@ -77,3 +77,4 @@
 | 번호 | 날짜 | 내용 | 결과 |
 |---|---|---|---|
 | R3-01 | 2026-11-19 | Juice Shop 컨테이너 (`R3-01_juice-shop-container.txt`) | Up, `127.0.0.1:3000->3000/tcp`(외부 직접 접근 불가), 재시작 정책 `unless-stopped`, 버전 **20.4.0-SNAPSHOT**(이미지 877fc77b12d7). 프로젝트 당시 버전은 문서에 기록 없음 → 6단계 엔드포인트 점검으로 호환 확인 |
+| R3-02 | 2026-11-19 | Nginx 설치·설정 적용 (`R3-02_nginx-config-test-ok.png`) | `nginx -t` syntax ok / test successful. 활성 사이트는 kdt-juice-shop 하나(default 제거). 로컬 프록시 확인 `<title>OWASP Juice Shop</title>`, access.log 첫 줄이 json_analytics 형식 |
