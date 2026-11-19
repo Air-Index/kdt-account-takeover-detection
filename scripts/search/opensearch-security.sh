@@ -22,6 +22,12 @@ api -X PUT "$OS/_index_template/kdt-nginx-access" -d '{
 api -X PUT "$OS/_index_template/kdt-other" -d '{
   "index_patterns": ["suricata-eve*", "security-response*"], "priority": 100,
   "template": {"settings": {"number_of_replicas": 0}}}' | jq -c '{template: "kdt-other", acknowledged}'
+# 보안 감사 로그(security-auditlog-날짜)도 매일 새로 생기며 기본 복제본 1 → 단일 노드에서 yellow
+# (권한 거부 403 시험이 감사 로그를 처음 만들면서 드러남)
+api -X PUT "$OS/_index_template/kdt-auditlog" -d '{
+  "index_patterns": ["security-auditlog-*"], "priority": 100,
+  "template": {"settings": {"number_of_replicas": 0}}}' | jq -c '{template: "kdt-auditlog", acknowledged}'
+api -X PUT "$OS/security-auditlog-*/_settings?expand_wildcards=all" -d '{"index":{"number_of_replicas":0}}' >/dev/null || true
 
 echo "[2] 역할 kdt_pipeline — 3개 인덱스 읽기·쓰기만"
 api -X PUT "$OS/_plugins/_security/api/roles/kdt_pipeline" -d '{
