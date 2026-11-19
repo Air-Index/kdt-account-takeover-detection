@@ -96,6 +96,7 @@
 |---|---|---|---|
 | R4-01 | 2026-11-19 | OpenSearch·Dashboards 기동 (`R4-01_opensearch-up-green.png`) | OpenSearch 2.19.2, 클러스터 green, Dashboards 200. 두 컨테이너 재시작 정책 unless-stopped. 관리자 비밀번호 `/opt/kdt-opensearch/.env`(600 root, 화면 미출력). 메모리 3.8GB 중 사용 2.6GB(가용 1.2GB), 디스크 6.9/19GB |
 | R4-02 | 2026-11-19 | 수집 전용 사용자 최소 권한 (`R4-02_pipeline-user-least-privilege.png`) | 템플릿 2개(복제본 0, nginx `status` keyword), 역할 `kdt_pipeline`·사용자 `kdt-pipeline` 생성. 그 사용자로 시험: 허용 인덱스 쓰기 201 / 다른 인덱스 403 / 보안 설정 403. 역할의 `own_index`는 OpenSearch가 모든 사용자에게 붙이는 기본 역할(자기 이름 인덱스만). 비밀번호 `pipeline.pass` 600 root. 원본은 마스터 계정 공유 |
+| R4-03 | 2026-11-19 | Fluent Bit 3대 (`R4-03_fluent-bit-3-hosts.txt`) | Web·Suricata·관리 모두 v5.2.0 active·enabled, kdt.env 600, 오류 로그 없음. suricata-eve 첫 도착 20건, `@timestamp` = eve `timestamp`(이벤트 시각) 확인 |
 
 ### R4 중 고친 점
 - R4-02 직후 클러스터가 yellow — 403 시험 때 보안 감사 로그 인덱스 `security-auditlog-2026.11.19`가 처음 생겼고 기본 복제본 1이라 단일 노드에서 배치 불가. 감사 로그용 템플릿(복제본 0) 추가 + 기존 인덱스 복제본 0 → green, 미배치 샤드 0. 스크립트에도 반영
