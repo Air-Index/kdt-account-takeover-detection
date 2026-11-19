@@ -89,3 +89,9 @@
 - 점검 스크립트가 로그인 토큰(JWT) 전체를 화면에 출력함 — `${TOKEN:+토큰 받음}${TOKEN:-실패}`에서 토큰이 있으면 뒤쪽이 토큰 값으로 펼쳐짐. 토큰 길이만 출력하도록 수정 후 재실행
 - 가이드 7단계의 계정 생성 결과 추출이 `tail -1`이라 systemd 종료 메시지("Finished ...")를 집어옴 → `grep "^== "`로 수정
 - 브라우저에 "Repetitive Registration" 챌린지 해결 알림이 뜸 — 시드 스크립트가 `passwordRepeat` 없이 가입 요청을 보내 Juice Shop 챌린지 조건을 건드림. 실제 회원가입 화면과 같은 필드를 보내도록 수정(재실행 시 이미 있음 30 / 실패 0, 중복 실행 안전 확인)
+
+## R4 — 로그 파이프라인
+
+| 번호 | 날짜 | 내용 | 결과 |
+|---|---|---|---|
+| R4-01 | 2026-11-19 | OpenSearch·Dashboards 기동 (`R4-01_opensearch-up-green.png`) | OpenSearch 2.19.2, 클러스터 green, Dashboards 200. 두 컨테이너 재시작 정책 unless-stopped. 관리자 비밀번호 `/opt/kdt-opensearch/.env`(600 root, 화면 미출력). 메모리 3.8GB 중 사용 2.6GB(가용 1.2GB), 디스크 6.9/19GB |
