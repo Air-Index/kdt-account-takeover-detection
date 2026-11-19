@@ -1,0 +1,14 @@
+# /etc/systemd/system/kdt-seed.service
+# 부팅 후 Juice Shop 컨테이너가 뜨면 계정 30개를 다시 만든다 (Juice Shop은 시작할 때마다 DB 초기화)
+# 컨테이너만 재시작했을 때는 자동 실행되지 않음 → sudo systemctl start kdt-seed
+[Unit]
+Description=KDT rebuild - seed Juice Shop accounts after boot
+After=docker.service network-online.target
+Wants=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kdt-seed-accounts.sh
+
+[Install]
+WantedBy=multi-user.target
