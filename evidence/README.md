@@ -80,3 +80,7 @@
 | R3-02 | 2026-11-19 | Nginx 설치·설정 적용 (`R3-02_nginx-config-test-ok.png`) | `nginx -t` syntax ok / test successful. 활성 사이트는 kdt-juice-shop 하나(default 제거). 로컬 프록시 확인 `<title>OWASP Juice Shop</title>`, access.log 첫 줄이 json_analytics 형식 |
 | R3-04 | 2026-11-19 | 외부 로그인 실패 → Nginx JSON 로그 (`R3-04_nginx-json-log-real-src-ip.png`) ⚠️ 집 IP 가릴 것 | PC에서 EIP로 POST /rest/user/login → 401. access.log에 `src_ip` = 실제 접속자(집) IP, `request_uri` `/rest/user/login`, `status` 401, `request_length` 194. 이메일·비밀번호(요청 본문) 기록 없음. jq가 줄마다 JSON으로 파싱 |
 | R3-05 | 2026-11-19 | 계정 30개 자동 생성 서비스 (`R3-05_seed-30-accounts-created.png`) | `kdt-seed.service` 실행: user01~24·admin02~04·dormant01~02·honey01 모두 201 → 생성 30 / 이미 있음 0 / 실패 0. 서비스 enabled(부팅 시 재실행). 시드 요청은 127.0.0.1:3000 직접 → access.log에 `/api/Users` 0줄(탐지 로그 오염 없음) |
+| R3-06 | 2026-11-19 | 엔드포인트 점검 (`R3-06_smoke-endpoints.txt`, 첫 실행 캡처 `R3-06_smoke-endpoints-first-run.png` ⚠️ 토큰 노출 — 포트폴리오에 쓰지 않음) | 20.4.0-SNAPSHOT에서 탐지 코드가 가정한 경로 모두 동작: 로그인 401/토큰, `/api/Users` 401/200, order-history 403(경로 존재, 일반 고객 권한이라 거부 — 404 아님), change-password 401, file-upload 204 → R5에서 경로 수정 불필요 |
+
+### R3 중 고친 점
+- 점검 스크립트가 로그인 토큰(JWT) 전체를 화면에 출력함 — `${TOKEN:+토큰 받음}${TOKEN:-실패}`에서 토큰이 있으면 뒤쪽이 토큰 값으로 펼쳐짐. 토큰 길이만 출력하도록 수정 후 재실행
