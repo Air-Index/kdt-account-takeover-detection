@@ -19,7 +19,7 @@ created=0; exists=0; failed=0
 create() {
   local code
   code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API/api/Users/" \
-    -H 'Content-Type: application/json' -d "{\"email\":\"$1\",\"password\":\"$2\"}")
+    -H 'Content-Type: application/json' -d "{\"email\":\"$1\",\"password\":\"$2\",\"passwordRepeat\":\"$2\"}")
   printf '%-22s -> %s\n' "$1" "$code"
   case "$code" in 200|201) created=$((created+1));; 400) exists=$((exists+1));; *) failed=$((failed+1));; esac
 }

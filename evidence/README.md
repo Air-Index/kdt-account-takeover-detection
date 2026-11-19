@@ -72,13 +72,13 @@
 - 탐지 판정 영향 없음: 계정 데몬은 Nginx 로그(1요청 1건)로 실패 횟수를 셈. Suricata alert는 계정 식별(1000401~406)에만 쓰고, 이 룰들은 30초 1회 limit라 중복 영향 없음
 - 개선 후보(이후 단계): 인바운드 룰 목적지를 Web(10.27.20.185)으로 한정하거나 BPF로 한쪽만 보게 해 이중 계측 제거 → 효과를 수치로 비교
 
-## R3 — 웹 서비스
+## R3 — 웹 서비스 (완료 2026-11-19)
 
 | 번호 | 날짜 | 내용 | 결과 |
 |---|---|---|---|
 | R3-01 | 2026-11-19 | Juice Shop 컨테이너 (`R3-01_juice-shop-container.txt`) | Up, `127.0.0.1:3000->3000/tcp`(외부 직접 접근 불가), 재시작 정책 `unless-stopped`, 버전 **20.4.0-SNAPSHOT**(이미지 877fc77b12d7). 프로젝트 당시 버전은 문서에 기록 없음 → 6단계 엔드포인트 점검으로 호환 확인 |
 | R3-02 | 2026-11-19 | Nginx 설치·설정 적용 (`R3-02_nginx-config-test-ok.png`) | `nginx -t` syntax ok / test successful. 활성 사이트는 kdt-juice-shop 하나(default 제거). 로컬 프록시 확인 `<title>OWASP Juice Shop</title>`, access.log 첫 줄이 json_analytics 형식 |
-| R3-03 | — | 브라우저로 EIP 접속한 Juice Shop 첫 화면 | ⏳ 캡처 대기 |
+| R3-03 | 2026-11-19 | 브라우저로 EIP 접속 (`R3-03_browser-juice-shop-via-eip.webp`) ⚠️ 주소창 공인 IP 가릴 것 | 내 PC → Suricata EIP:80 → DNAT → Web Nginx → Juice Shop 상품 목록 표시 |
 | R3-04 | 2026-11-19 | 외부 로그인 실패 → Nginx JSON 로그 (`R3-04_nginx-json-log-real-src-ip.png`) ⚠️ 집 IP 가릴 것 | PC에서 EIP로 POST /rest/user/login → 401. access.log에 `src_ip` = 실제 접속자(집) IP, `request_uri` `/rest/user/login`, `status` 401, `request_length` 194. 이메일·비밀번호(요청 본문) 기록 없음. jq가 줄마다 JSON으로 파싱 |
 | R3-05 | 2026-11-19 | 계정 30개 자동 생성 서비스 (`R3-05_seed-30-accounts-created.png`) | `kdt-seed.service` 실행: user01~24·admin02~04·dormant01~02·honey01 모두 201 → 생성 30 / 이미 있음 0 / 실패 0. 서비스 enabled(부팅 시 재실행). 시드 요청은 127.0.0.1:3000 직접 → access.log에 `/api/Users` 0줄(탐지 로그 오염 없음) |
 | R3-06 | 2026-11-19 | 엔드포인트 점검 (`R3-06_smoke-endpoints.txt`, 첫 실행 캡처 `R3-06_smoke-endpoints-first-run.png` ⚠️ 토큰 노출 — 포트폴리오에 쓰지 않음) | 20.4.0-SNAPSHOT에서 탐지 코드가 가정한 경로 모두 동작: 로그인 401/토큰, `/api/Users` 401/200, order-history 403(경로 존재, 일반 고객 권한이라 거부 — 404 아님), change-password 401, file-upload 204 → R5에서 경로 수정 불필요 |
@@ -88,3 +88,4 @@
 ### R3 중 고친 점
 - 점검 스크립트가 로그인 토큰(JWT) 전체를 화면에 출력함 — `${TOKEN:+토큰 받음}${TOKEN:-실패}`에서 토큰이 있으면 뒤쪽이 토큰 값으로 펼쳐짐. 토큰 길이만 출력하도록 수정 후 재실행
 - 가이드 7단계의 계정 생성 결과 추출이 `tail -1`이라 systemd 종료 메시지("Finished ...")를 집어옴 → `grep "^== "`로 수정
+- 브라우저에 "Repetitive Registration" 챌린지 해결 알림이 뜸 — 시드 스크립트가 `passwordRepeat` 없이 가입 요청을 보내 Juice Shop 챌린지 조건을 건드림. 실제 회원가입 화면과 같은 필드를 보내도록 수정(재실행 시 이미 있음 30 / 실패 0, 중복 실행 안전 확인)
