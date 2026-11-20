@@ -99,7 +99,11 @@
 | R4-03 | 2026-11-19 | Fluent Bit 3대 (`R4-03_fluent-bit-3-hosts.txt`) | Web·Suricata·관리 모두 v5.2.0 active·enabled, kdt.env 600, 오류 로그 없음. suricata-eve 첫 도착 20건, `@timestamp` = eve `timestamp`(이벤트 시각) 확인 |
 | R4-04 | 2026-11-20 | 인덱스 3개 도착 (`R4-04_three-indices-arrived.png`) ⚠️ 집 IP 가릴 것 | 로그인 실패 12회 → nginx-access 12건(1요청 1건), `ts` 07:14:15.000Z = `time_local` 07:14:15 +0000, src_ip 실제 집 IP, status 401(keyword). suricata-eve `ts` = `eve_ts`. security-response 시험 1줄이 정규식 파서로 event_type·web_attacker_ip·threat_score(정수)·reasons 분리. 최근 15분 alert 1000101 2건(이중 계측)·1000404 1건 |
 | R4-05 | 2026-11-20 | 대시보드 가져오기 (`R4-05_dashboard-import-global-tenant.txt`) | Global 테넌트에 13개 = 원본 ID 인덱스 패턴 3 + 원본 저장 객체 10(대시보드 1·시각화 7·검색 2). 원본 ndjson 수정 없음 |
+| R4-06 | 2026-11-20 | 대시보드 전체 (`R4-06_dashboard-full.png`) ⚠️ 집 IP 가릴 것 | 9패널 모두 표시: 표적 계정 분포(Brute Force 2·admin04 1), 대응 등급(R4-TEST), 대응 현황 1/1, 시간별 공격 추이, 웹 상태코드, 공격자 IP×표적 계정, 업로드 파일명 |
+| R4-07 | 2026-11-20 | "웹 상태코드 추이 (nginx)" 패널 (`R4-07_web-status-panel-fixed.png`, R4-06에서 잘라냄) | 401 막대 12건 정상 표시 — 당시 `status` text 매핑으로 Terms 집계 오류가 나 안 그려지던 패널(08-28 목록 #1, 미해결). 대시보드 원본 수정 없이 인덱스 템플릿으로 해결 |
+| R4-06b | 2026-11-20 | 업로드 패널 노이즈 정리 (텍스트) | R4-06의 업로드 패널 fileinfo 61건이 `/rest/user/login` 48 + EC2 메타데이터(`/latest/api/token`, `iam/security-credentials` 등) 13, 진짜 업로드 0. Suricata Fluent Bit에 "fileinfo이면서 URL이 /file-upload가 아니면 제외" 필터(grep AND + 부정 전방탐색) 적용 — 표본 7건으로 동작 시험(업로드·alert·flow만 통과) 후 배포, 기존 노이즈 85건 삭제. 시험 업로드 1회 → fileinfo 2건 모두 `/file-upload`·`r4-upload-check.pdf`(2건은 이중 계측), 같은 시각 로그인 실패는 fileinfo로 안 들어옴 |
 
 ### R4 중 고친 점
 - R4-02 직후 클러스터가 yellow — 403 시험 때 보안 감사 로그 인덱스 `security-auditlog-2026.11.19`가 처음 생겼고 기본 복제본 1이라 단일 노드에서 배치 불가. 감사 로그용 템플릿(복제본 0) 추가 + 기존 인덱스 복제본 0 → green, 미배치 샤드 0. 스크립트에도 반영
 - 재부팅으로 `/tmp`의 ndjson이 사라진 상태에서 가져오기 스크립트가 오류 없이 조용히 끝남(인덱스 패턴만 생성) → 시작 시 파일 확인 추가 (382167c)
+- 업로드 패널 노이즈: 처음엔 socket.io만 제외했으나 로그인 응답·EC2 메타데이터 응답도 fileinfo로 수집됨 → fileinfo는 `/file-upload`만 남기도록 변경 (R4-06b)
