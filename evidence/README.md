@@ -113,7 +113,7 @@
 - 시험용 대응 기록 R4-TEST 삭제(`deleted 1`), 관리 EC2 시험 `response.log` 삭제 → R5에서 탐지 데몬이 새로 만들면 Fluent Bit이 처음부터 읽음
 - R5에서 쓸 값: `OS_HOST=10.27.40.41`, `OS_PORT=9200`, `OS_USER=kdt-pipeline`, `OS_PASS`는 `pipeline.pass`에서 전달
 
-## R5 — 탐지·대응
+## R5 — 탐지·대응 (완료 2026-11-20)
 
 | 번호 | 날짜 | 내용 | 결과 |
 |---|---|---|---|
@@ -123,6 +123,8 @@
 | R5-04 | 2026-11-20 | 사전 점검 (`R5-04_preflight.txt`) | kdt-pipeline으로 OpenSearch 2.19.2 접속, 3개 인덱스 조회 / 보안 설정 인덱스 403 / Web NACL 조회 + 차단 규칙 생성 DryRunOperation(IAM 역할, 키 없음) / 예외 IP 10.27.30.62 → 통과 |
 | R5-05 | 2026-11-20 | 데몬 3개 시작 (`R5-05_daemons-active-first-alerts.png`) ⚠️ 집 IP 가릴 것 | 3개 active, 부팅 시 자동 시작 등록. 첫 주기에 `[기록] web_attacker=집IP (20) BF의심+20`(R4의 실패 12회가 1시간 창 안) + network_detect `[경보-차단보류]` 7건(아래) |
 | R5-06 | 2026-11-20 | 흐름 시험: 관리 EC2 → Web 로그인 실패 15회 (`R5-06_flow-test-alert-40.png`) ⚠️ 집 IP 가릴 것 | 401 ×15 → 약 20초 뒤 response.log `[경보] c2=None web_attacker=10.27.30.62 (40) \| BF위험+40` 1줄(같은 등급 반복 기록 없음) → security-response 문서 `event_type 경보 / threat_score 40(정수) / reasons BF위험+40` 확인. 차단 선(60) 아래라 NACL 변화 없음 |
+| R5-07 | 2026-11-20 | 대시보드 대응 패널 (`R5-07_dashboard-response-panels.png`) ⚠️ 집 IP 가릴 것 | 대응 등급 분포에 경보-차단보류·경보·기록, 대응 현황 Count 18 / Unique 3, 웹 상태코드에 17:00 401 15건(흐름 시험)·204(업로드)·200. 판정 → 기록 → 관제까지 연결 |
+| R5-08 | 2026-11-20 | 관리 EC2 재부팅 (`R5-08_mgmt-reboot-daemons-auto.png`) | 재부팅 후 손대지 않고 kdt-detect·network·upload·fluent-bit 4개 active, STATE-RECONCILE 3 → 6 |
 
 ### R5 관찰 — 네트워크 탐지의 NTP 오탐 (차단 보류로 안전하게 멈춤)
 - network_detect가 시작 직후 `[경보-차단보류] c2=185.125.190.58 ... (40) | 허용목록 외 목적지 신규 아웃바운드; 5분 내 동일 목적지 재연결 N건 | 고위험 시그니처 미확인이라 자동 차단은 보류` 7건
@@ -131,3 +133,8 @@
 - 당시에도 08-26 기록에 `c2=211.108.117.211` 40점 사례가 남아 있음 — 그때는 원인을 특정하지 않았고, 이번에 NTP로 확인
 - 개선 후보: EC2를 AWS 시간 동기화(169.254.169.123, 이미 허용목록)만 쓰게 하거나, UDP 123을 허용 목록에 추가 → 오탐 0건으로 비교
 
+### R5 관찰 — "대응 현황" 숫자가 부풀려짐 (개선 후보)
+- 재부팅 후 security-response 36건 분해: 경보-차단보류 20(NTP) · **파싱 안 된 줄 12**(`=== 시작 ===`·`[STATE-RECONCILE]`, 2회 기동 × 6줄) · 경보 2 · 기록 2
+- Count에 판정이 아닌 줄이 섞이고, Unique count에는 네트워크 경보의 `web_attacker=None`이 IP 하나로 잡힘(R5-07의 3 = 집 IP·10.27.30.62·"None")
+- 재시작하면 메모리의 "이미 보고한 등급"이 비워져 같은 판정(경보 40, 기록 20)이 한 번 더 기록됨 → 재공격 이력 신호(+20)에는 영향 없음(같은 IP)
+- 개선 후보: 판정 줄만 인덱싱(관리 EC2 Fluent Bit에서 event_type 없는 줄 제외), `None` 제외, 시작 시 최근 판정 복원
