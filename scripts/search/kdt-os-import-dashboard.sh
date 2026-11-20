@@ -5,6 +5,7 @@
 # 공유 테넌트(Global)에 넣는다 — 로그인 후 테넌트 선택 화면에서 Global을 고를 것
 set -euo pipefail
 FILE=${1:?ndjson 경로}
+[ -f "$FILE" ] || { echo "파일 없음: $FILE — 내 PC에서 scp로 다시 보내세요 (/tmp는 재부팅 때 비워짐)"; exit 1; }
 A=$(sed -n 's/^OPENSEARCH_INITIAL_ADMIN_PASSWORD=//p' /opt/kdt-opensearch/.env)
 OSD=http://localhost:5601
 osd() { curl -s -u "admin:$A" -H 'osd-xsrf: true' -H 'securitytenant: global' "$@"; }
