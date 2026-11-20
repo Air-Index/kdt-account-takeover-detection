@@ -120,4 +120,13 @@
 | R5-01 | 2026-11-20 | 점수 엔진 단위테스트 (`R5-01_unit-test-19-of-19.png`, 전체 출력 `R5-01_unit-test-output.txt`) | 확정본 대표 19/19, 추가(권한변경·정상 업로드) 6/6. 원본 test_scoring.py는 제출물에 없어 점수표에서 기대값을 손으로 계산해 재작성(6e54fe7). 관리 EC2 Python 3.12, 탐지 코드 원본 그대로 |
 | R5-02 | 2026-11-20 | 가상환경·서비스 등록 (`R5-02_venv-install-services.png`) | Python 3.12.3 .venv, boto3 1.44.7 / botocore 1.44.7 / opensearch-py 3.2.0 / python-dotenv 1.2.4 / urllib3 2.8.0 → `detect/requirements.lock.txt`로 저장소에도 기록. 서비스 3개 등록(미시작). debconf 경고는 비대화형 apt 설치 메시지(무해) → 스크립트에 DEBIAN_FRONTEND=noninteractive 추가 |
 | R5-03 | 2026-11-20 | `.env` 생성 (`R5-03_env-created-masked.png`) ⚠️ NACL ID 가릴 것 | 600 ubuntu, OS_PASS 가림, OS_HOST 10.27.40.41:9200, OS_USER kdt-pipeline, NACL_ID = Web NACL, WHITELIST_IPS 10.27.30.62만(집 IP 미포함) |
+| R5-04 | 2026-11-20 | 사전 점검 (`R5-04_preflight.txt`) | kdt-pipeline으로 OpenSearch 2.19.2 접속, 3개 인덱스 조회 / 보안 설정 인덱스 403 / Web NACL 조회 + 차단 규칙 생성 DryRunOperation(IAM 역할, 키 없음) / 예외 IP 10.27.30.62 → 통과 |
+| R5-05 | 2026-11-20 | 데몬 3개 시작 (`R5-05_daemons-active-first-alerts.png`) ⚠️ 집 IP 가릴 것 | 3개 active, 부팅 시 자동 시작 등록. 첫 주기에 `[기록] web_attacker=집IP (20) BF의심+20`(R4의 실패 12회가 1시간 창 안) + network_detect `[경보-차단보류]` 7건(아래) |
+
+### R5 관찰 — 네트워크 탐지의 NTP 오탐 (차단 보류로 안전하게 멈춤)
+- network_detect가 시작 직후 `[경보-차단보류] c2=185.125.190.58 ... (40) | 허용목록 외 목적지 신규 아웃바운드; 5분 내 동일 목적지 재연결 N건 | 고위험 시그니처 미확인이라 자동 차단은 보류` 7건
+- suricata-eve flow 확인: 7개 목적지 모두 **UDP 123(NTP, 시간 동기화)**. 185.125.190.56/58·91.189.91.157 = ntp.ubuntu.com, 나머지는 NTP 풀 서버. 출발지는 Web·OpenSearch·Suricata(+NAT 후 10.27.10.187로 한 번 더 보임)
+- 원인: 아웃바운드 허용 포트가 {80, 443}뿐이라 NTP가 "허용목록 밖 신규 아웃바운드(+20) + 5분 내 재연결 3회↑(+20)" = 40점. 고위험 시그니처가 없으면 차단하지 않는 안전장치(NET_BLOCK_MIN 80) 덕분에 **실제 차단은 없음**
+- 당시에도 08-26 기록에 `c2=211.108.117.211` 40점 사례가 남아 있음 — 그때는 원인을 특정하지 않았고, 이번에 NTP로 확인
+- 개선 후보: EC2를 AWS 시간 동기화(169.254.169.123, 이미 허용목록)만 쓰게 하거나, UDP 123을 허용 목록에 추가 → 오탐 0건으로 비교
 
