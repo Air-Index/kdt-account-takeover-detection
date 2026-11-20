@@ -122,6 +122,7 @@
 | R5-03 | 2026-11-20 | `.env` 생성 (`R5-03_env-created-masked.png`) ⚠️ NACL ID 가릴 것 | 600 ubuntu, OS_PASS 가림, OS_HOST 10.27.40.41:9200, OS_USER kdt-pipeline, NACL_ID = Web NACL, WHITELIST_IPS 10.27.30.62만(집 IP 미포함) |
 | R5-04 | 2026-11-20 | 사전 점검 (`R5-04_preflight.txt`) | kdt-pipeline으로 OpenSearch 2.19.2 접속, 3개 인덱스 조회 / 보안 설정 인덱스 403 / Web NACL 조회 + 차단 규칙 생성 DryRunOperation(IAM 역할, 키 없음) / 예외 IP 10.27.30.62 → 통과 |
 | R5-05 | 2026-11-20 | 데몬 3개 시작 (`R5-05_daemons-active-first-alerts.png`) ⚠️ 집 IP 가릴 것 | 3개 active, 부팅 시 자동 시작 등록. 첫 주기에 `[기록] web_attacker=집IP (20) BF의심+20`(R4의 실패 12회가 1시간 창 안) + network_detect `[경보-차단보류]` 7건(아래) |
+| R5-06 | 2026-11-20 | 흐름 시험: 관리 EC2 → Web 로그인 실패 15회 (`R5-06_flow-test-alert-40.png`) ⚠️ 집 IP 가릴 것 | 401 ×15 → 약 20초 뒤 response.log `[경보] c2=None web_attacker=10.27.30.62 (40) \| BF위험+40` 1줄(같은 등급 반복 기록 없음) → security-response 문서 `event_type 경보 / threat_score 40(정수) / reasons BF위험+40` 확인. 차단 선(60) 아래라 NACL 변화 없음 |
 
 ### R5 관찰 — 네트워크 탐지의 NTP 오탐 (차단 보류로 안전하게 멈춤)
 - network_detect가 시작 직후 `[경보-차단보류] c2=185.125.190.58 ... (40) | 허용목록 외 목적지 신규 아웃바운드; 5분 내 동일 목적지 재연결 N건 | 고위험 시그니처 미확인이라 자동 차단은 보류` 7건
