@@ -118,3 +118,6 @@
 | 번호 | 날짜 | 내용 | 결과 |
 |---|---|---|---|
 | R5-01 | 2026-11-20 | 점수 엔진 단위테스트 (`R5-01_unit-test-19-of-19.png`, 전체 출력 `R5-01_unit-test-output.txt`) | 확정본 대표 19/19, 추가(권한변경·정상 업로드) 6/6. 원본 test_scoring.py는 제출물에 없어 점수표에서 기대값을 손으로 계산해 재작성(6e54fe7). 관리 EC2 Python 3.12, 탐지 코드 원본 그대로 |
+| R5-02 | 2026-11-20 | 가상환경·서비스 등록 (`R5-02_venv-install-services.png`) | Python 3.12.3 .venv, boto3 1.44.7 / botocore 1.44.7 / opensearch-py 3.2.0 / python-dotenv 1.2.4 / urllib3 2.8.0 → `detect/requirements.lock.txt`로 저장소에도 기록. 서비스 3개 등록(미시작). debconf 경고는 비대화형 apt 설치 메시지(무해) → 스크립트에 DEBIAN_FRONTEND=noninteractive 추가 |
+| R5-03 | 2026-11-20 | `.env` 생성 (`R5-03_env-created-masked.png`) ⚠️ NACL ID 가릴 것 | 600 ubuntu, OS_PASS 가림, OS_HOST 10.27.40.41:9200, OS_USER kdt-pipeline, NACL_ID = Web NACL, WHITELIST_IPS 10.27.30.62만(집 IP 미포함) |
+

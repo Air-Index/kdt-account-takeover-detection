@@ -9,7 +9,7 @@ cd "$D"
 mkdir -p logs
 
 if ! dpkg -s python3-venv >/dev/null 2>&1; then
-  sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv >/dev/null
+  sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-venv >/dev/null
 fi
 [ -x .venv/bin/python ] || python3 -m venv .venv
 .venv/bin/pip install -q --upgrade pip
