@@ -1,0 +1,21 @@
+# 원본: configs/systemd/kdt-detect.service
+# 변경: run_*.sh(시작할 때마다 pip --break-system-packages 설치) → 전용 가상환경(.venv)의 python 직접 실행
+#       부팅 직후 네트워크·PyPI 상태와 무관하게 바로 뜨고, 시스템 파이썬을 건드리지 않음
+#       python -u: 출력 버퍼링 없이 *_stdout.log에 바로 기록 / network-online 이후 시작
+[Unit]
+Description=KDT rebuild - 계정 탈취 탐지·자동 차단 (detect.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/kdt-detect
+ExecStart=/home/ubuntu/kdt-detect/.venv/bin/python -u detect.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/ubuntu/kdt-detect/logs/detect_stdout.log
+StandardError=append:/home/ubuntu/kdt-detect/logs/detect_stderr.log
+
+[Install]
+WantedBy=multi-user.target
