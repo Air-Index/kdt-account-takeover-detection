@@ -1,0 +1,21 @@
+# R4-08 OpenSearch 중지 중 로그 유실 없음 (2026.11 개인 재구현, 2026-11-20)
+# 순서: docker stop opensearch → 내 PC에서 요청 5개(q=r4buffer1~5) → docker start opensearch → 확인
+
+## nginx-access에 도착한 5건 (@timestamp = 요청 시각, OpenSearch 재시작 07:29:33보다 앞)
+{"ts":"2026-11-20T07:29:26.000Z","uri":"/rest/products/search?q=r4buffer1","status":"200"}
+{"ts":"2026-11-20T07:29:26.000Z","uri":"/rest/products/search?q=r4buffer2","status":"200"}
+{"ts":"2026-11-20T07:29:27.000Z","uri":"/rest/products/search?q=r4buffer3","status":"200"}
+{"ts":"2026-11-20T07:29:27.000Z","uri":"/rest/products/search?q=r4buffer4","status":"200"}
+{"ts":"2026-11-20T07:29:28.000Z","uri":"/rest/products/search?q=r4buffer5","status":"200"}
+opensearch started: 2026-11-20T07:29:33Z
+
+## Web Fluent Bit journal — 연결 거부 → 재시도 간격 증가 → 재시도 2회째 전송 성공
+07:29:28 [error] TCP connection failed: 10.27.40.41:9200 (Connection refused)
+07:29:28 [ warn] failed to flush chunk '...390427845.flb', retry in 8 seconds
+07:29:36 [error] TCP connection failed: 10.27.40.41:9200 (Connection refused)
+07:29:36 [ warn] failed to flush chunk '...390427845.flb', retry in 16 seconds
+07:29:38 [ warn] failed to flush chunk '...515450182.flb', retry in 20 seconds
+07:29:52 [ info] flush chunk '...390427845.flb' succeeded at retry 2
+07:29:58 [ info] flush chunk '...515450182.flb' succeeded at retry 2
+
+# 원본 설정(Retry_Limit 기본 1, 메모리 버퍼)이었다면 07:29:36의 두 번째 실패에서 해당 chunk를 버림

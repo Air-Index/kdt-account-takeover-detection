@@ -102,6 +102,7 @@
 | R4-06 | 2026-11-20 | 대시보드 전체 (`R4-06_dashboard-full.png`) ⚠️ 집 IP 가릴 것 | 9패널 모두 표시: 표적 계정 분포(Brute Force 2·admin04 1), 대응 등급(R4-TEST), 대응 현황 1/1, 시간별 공격 추이, 웹 상태코드, 공격자 IP×표적 계정, 업로드 파일명 |
 | R4-07 | 2026-11-20 | "웹 상태코드 추이 (nginx)" 패널 (`R4-07_web-status-panel-fixed.png`, R4-06에서 잘라냄) | 401 막대 12건 정상 표시 — 당시 `status` text 매핑으로 Terms 집계 오류가 나 안 그려지던 패널(08-28 목록 #1, 미해결). 대시보드 원본 수정 없이 인덱스 템플릿으로 해결 |
 | R4-06b | 2026-11-20 | 업로드 패널 노이즈 정리 (텍스트) | R4-06의 업로드 패널 fileinfo 61건이 `/rest/user/login` 48 + EC2 메타데이터(`/latest/api/token`, `iam/security-credentials` 등) 13, 진짜 업로드 0. Suricata Fluent Bit에 "fileinfo이면서 URL이 /file-upload가 아니면 제외" 필터(grep AND + 부정 전방탐색) 적용 — 표본 7건으로 동작 시험(업로드·alert·flow만 통과) 후 배포, 기존 노이즈 85건 삭제. 시험 업로드 1회 → fileinfo 2건 모두 `/file-upload`·`r4-upload-check.pdf`(2건은 이중 계측), 같은 시각 로그인 실패는 fileinfo로 안 들어옴 |
+| R4-08 | 2026-11-20 | OpenSearch 중지 중 유실 없음 (`R4-08_no-loss-while-opensearch-down.png`, `R4-08_no-loss-retry-log.txt`) | OpenSearch를 끈 상태에서 요청 5개 → 다시 켠 뒤 5건 모두 도착, `@timestamp`는 요청 시각(07:29:26~28, 재시작 07:29:33 이전). Web Fluent Bit: 연결 거부 → 8·16·20초 재시도 → 재시도 2회째 성공. 원본 설정(재시도 1회)이면 버려졌을 데이터 |
 
 ### R4 중 고친 점
 - R4-02 직후 클러스터가 yellow — 403 시험 때 보안 감사 로그 인덱스 `security-auditlog-2026.11.19`가 처음 생겼고 기본 복제본 1이라 단일 노드에서 배치 불가. 감사 로그용 템플릿(복제본 0) 추가 + 기존 인덱스 복제본 0 → green, 미배치 샤드 0. 스크립트에도 반영
