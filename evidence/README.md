@@ -112,3 +112,9 @@
 ### R4 정리
 - 시험용 대응 기록 R4-TEST 삭제(`deleted 1`), 관리 EC2 시험 `response.log` 삭제 → R5에서 탐지 데몬이 새로 만들면 Fluent Bit이 처음부터 읽음
 - R5에서 쓸 값: `OS_HOST=10.27.40.41`, `OS_PORT=9200`, `OS_USER=kdt-pipeline`, `OS_PASS`는 `pipeline.pass`에서 전달
+
+## R5 — 탐지·대응
+
+| 번호 | 날짜 | 내용 | 결과 |
+|---|---|---|---|
+| R5-01 | 2026-11-20 | 점수 엔진 단위테스트 (`R5-01_unit-test-19-of-19.png`, 전체 출력 `R5-01_unit-test-output.txt`) | 확정본 대표 19/19, 추가(권한변경·정상 업로드) 6/6. 원본 test_scoring.py는 제출물에 없어 점수표에서 기대값을 손으로 계산해 재작성(6e54fe7). 관리 EC2 Python 3.12, 탐지 코드 원본 그대로 |
