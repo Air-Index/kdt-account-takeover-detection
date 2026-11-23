@@ -15,15 +15,16 @@ Q="{\"terms\":{\"web_attacker_ip.keyword\":$ips}}"
 cnt() { q "$OS/$1/_count?ignore_unavailable=true" -d "{\"query\":$Q}" | jq -r '.count // 0'; }
 
 before=$(cnt security-response)
-arch0=$(cnt security-response-archive)
 echo "== 옮길 대응 기록: ${before}건 (IP $#개)"
 [ "$before" -gt 0 ] || { echo "옮길 것 없음"; exit 0; }
 
+# reindex는 문서 ID를 그대로 쓴다 → 중간에 멈춘 뒤 다시 실행해도 archive에 중복이 생기지 않고 덮어쓴다
+# (jq 객체 키가 한글이면 따옴표 필수 — 2026-11-23 첫 실행에서 여기서 멈춤)
 q -X POST "$OS/_reindex?refresh=true" \
   -d "{\"source\":{\"index\":\"security-response\",\"query\":$Q},\"dest\":{\"index\":\"security-response-archive\"}}" |
-  jq -c '{복사: .created, 실패: (.failures | length)}'
-arch1=$(cnt security-response-archive)
-[ $((arch1 - arch0)) -eq "$before" ] || { echo "복사 수 불일치($((arch1 - arch0))/$before) — 삭제하지 않음"; exit 1; }
+  jq -c '{"새로 복사": .created, "덮어씀": .updated, "실패": (.failures | length)}'
+arch=$(cnt security-response-archive)
+[ "$arch" -ge "$before" ] || { echo "archive에 ${arch}건뿐(필요 ${before}) — 삭제하지 않음"; exit 1; }
 
-q -X POST "$OS/security-response/_delete_by_query?refresh=true" -d "{\"query\":$Q}" | jq -c '{삭제: .deleted}'
-echo "== security-response 남은 해당 기록: $(cnt security-response)건 / archive 누적: ${arch1}건"
+q -X POST "$OS/security-response/_delete_by_query?refresh=true" -d "{\"query\":$Q}" | jq -c '{"삭제": .deleted}'
+echo "== security-response 남은 해당 기록: $(cnt security-response)건 / archive의 해당 IP 기록: ${arch}건"
