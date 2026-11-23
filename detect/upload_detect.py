@@ -8,11 +8,22 @@ import config
 from opensearch_client import client
 from upload_scoring import score_uploads
 from responder import block_nacl, reconcile_upload_state, _log
+import unblock_state as UB   # [개선 2026.11] 운영자 해제 기록 공유
 
 blocked_uploaders = {}      # ip -> rule_no
 _next_upload_rule = 900
 _UPLOAD_RULE_MAX = 1299
 _upload_reported = {}       # ip -> level (비멱등 로그)
+_unblocks = UB.Tracker()
+
+
+def apply_unblocks(state):
+    """[개선 2026.11] 새 해제 기록을 보면 그 IP의 차단·보고 메모리를 비운다."""
+    for ip in _unblocks.new_unblocks(state):
+        a = blocked_uploaders.pop(ip, None)
+        b = _upload_reported.pop(ip, None)
+        if a is not None or b is not None:
+            _log("[UNBLOCK-ACK] %s 해제 기록 확인 — 해제 이전 사건은 채점 제외, 메모리 초기화" % ip)
 
 
 def _fetch_nginx_uploads(minutes):
@@ -116,8 +127,10 @@ def main():
         _next_upload_rule = _rn
     _log("[STATE-RECONCILE] upload restored=%d next_rule=%d" % (len(_rb), _next_upload_rule))
     while True:
-        nginx = _fetch_nginx_uploads(T.UPLOAD_FETCH_WINDOW_MIN)
-        suri = _fetch_suricata_files(T.UPLOAD_FETCH_WINDOW_MIN)
+        state = UB.load()
+        apply_unblocks(state)
+        nginx = UB.filter_by_ip(_fetch_nginx_uploads(T.UPLOAD_FETCH_WINDOW_MIN), state, ts_key="ts")
+        suri = UB.filter_by_ip(_fetch_suricata_files(T.UPLOAD_FETCH_WINDOW_MIN), state, ts_key="ts")
         for ip, info in score_uploads(nginx, suri).items():
             if info["score"] >= T.UPLOAD_ALERT_MIN:
                 respond(ip, info)

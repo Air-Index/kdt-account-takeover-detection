@@ -18,6 +18,7 @@ import paths
 import thresholds as T
 from opensearch_client import fetch_events
 from network_scoring import score_network, NetworkIncident
+import unblock_state as UB   # [개선 2026.11] 운영자 해제 기록 공유
 from responder import (
     block_nacl,
     block_nacl_outbound,
@@ -47,6 +48,15 @@ FETCH_WINDOW_MIN = max(
 
 # 비멱등 방지: c2 목적지 -> 마지막으로 로그한 등급 (중복 로그 억제)
 _net_reported = {}
+_unblocks = UB.Tracker()
+
+
+def apply_unblocks(state) -> None:
+    """[개선 2026.11] 새 해제 기록(공격자 인바운드든 C2 아웃바운드든)을 보면 그 IP의 메모리를 비운다."""
+    for ip in _unblocks.new_unblocks(state):
+        hits = [d.pop(ip, None) for d in (blocked_web_attackers, blocked_c2_targets, _net_reported)]
+        if any(h is not None for h in hits):
+            _log(f"[UNBLOCK-ACK] {ip} 해제 기록 확인 — 해제 이전 사건은 채점 제외, 메모리 초기화")
 
 def respond(incident: NetworkIncident) -> None:
     score = incident.score
@@ -139,8 +149,12 @@ def main() -> None:
         # 인덱스명은 log_paths.json(paths.py) 한 곳에서만 관리한다.
         # nginx_events는 계정 시나리오(detect.py)와 같은 인덱스를 봐야
         # 하므로 반드시 같은 paths.NGINX_ACCESS_INDEX를 쓴다.
-        nginx_events = fetch_events(paths.NGINX_ACCESS_INDEX, minutes=FETCH_WINDOW_MIN)
-        suricata_events = fetch_events(paths.SURICATA_EVE_INDEX, minutes=FETCH_WINDOW_MIN)
+        state = UB.load()
+        apply_unblocks(state)
+        nginx_events = UB.filter_list(
+            fetch_events(paths.NGINX_ACCESS_INDEX, minutes=FETCH_WINDOW_MIN), state, ("src_ip",))
+        suricata_events = UB.filter_list(
+            fetch_events(paths.SURICATA_EVE_INDEX, minutes=FETCH_WINDOW_MIN), state, ("dest_ip", "src_ip"))
 
         incidents = score_network(nginx_events, suricata_events)
         for incident in incidents:

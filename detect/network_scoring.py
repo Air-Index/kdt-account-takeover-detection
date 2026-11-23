@@ -84,6 +84,14 @@ def _is_allowlisted(dest_ip: str, dest_port=None) -> bool:
     return False
 
 
+def _is_allowed_port(e: dict) -> bool:
+    """[개선 2026.11] 목적지 포트가 허용 포트(80/443/123)인가."""
+    try:
+        return int(e.get("dest_port")) in T.OUTBOUND_ALLOWLIST_PORTS
+    except (TypeError, ValueError):
+        return False
+
+
 def _has_shell_signature(e: dict) -> bool:
     alert = e.get("alert") or {}
     sig = (alert.get("signature") or "") + " " + str(e.get("payload_printable", ""))
@@ -139,6 +147,10 @@ def score_network(
     for e in suricata_events:
         dest_ip = _get_dest_ip(e)
         if not dest_ip:
+            continue
+        # [개선 2026.11] 허용 포트로 가는 저위험 이벤트(NTP·웹 업데이트 등)는 정상 통신으로 제외.
+        # 원본에서는 NTP(UDP 123)가 "허용목록 외 신규 아웃바운드 + 재연결"로 40점 보류 경보가 됐다.
+        if _is_allowed_port(e) and not (_is_high_risk(e) or _has_shell_signature(e)):
             continue
         by_dest.setdefault(dest_ip, []).append(e)
 

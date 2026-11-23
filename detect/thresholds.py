@@ -83,8 +83,12 @@ ACCOUNT_ALERT_SIGNATURES = {
 # ============================================================
 # 네트워크1 — 리버스 쉘/C2 (기존값 보존, 변경 없음)
 # ============================================================
-OUTBOUND_ALLOWLIST_IPS: list = ["10.27.40.41", "10.27.0.0/16", "169.254.0.0/16"]
-OUTBOUND_ALLOWLIST_PORTS = {80, 443}
+OUTBOUND_ALLOWLIST_IPS: list = ["10.27.40.41", "10.27.0.0/16", "169.254.0.0/16",
+                               "ff00::/8", "fe80::/10"]   # [개선 2026.11] IPv6 멀티캐스트·링크로컬
+# [개선 2026.11] 원본엔 {80, 443}이 정의만 되어 있고 어디서도 쓰이지 않았다(network_scoring이 포트를 안 봄).
+# 이제 "이 포트로 가는 저위험 이벤트는 정상 통신"으로 실제 적용한다. 123 = NTP(시간 동기화) 추가.
+# 고위험 alert·셸 시그니처는 포트와 상관없이 계속 평가한다(443으로 위장한 C2 대비).
+OUTBOUND_ALLOWLIST_PORTS = {80, 443, 123}
 SHELL_SIGNATURES = ["/bin/sh", "/bin/bash", "nc ", "python -c", "bash -i"]
 REPEAT_CONNECTION_WINDOW_MIN = 5
 REPEAT_CONNECTION_THRESHOLD = 3

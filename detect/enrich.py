@@ -11,11 +11,18 @@ from typing import Dict, List
 import thresholds as T
 
 
+def _before(ts_raw, cut) -> bool:
+    from unblock_state import _parse
+    ts = _parse(ts_raw)
+    return ts is not None and ts <= cut
+
+
 def _terms(field, values):
     return {"terms": {field: list(values)}}
 
 
-def account_classes_by_ip(client, eve_index: str, minutes: int) -> Dict[str, set]:
+def account_classes_by_ip(client, eve_index: str, minutes: int, since=None) -> Dict[str, set]:
+    """since: {ip: 해제 시각} — [개선 2026.11] 해제 이전 계정층 alert는 빼고 본다."""
     sigs = T.ACCOUNT_ALERT_SIGNATURES
     out: Dict[str, set] = {}
     if not sigs:
@@ -35,6 +42,8 @@ def account_classes_by_ip(client, eve_index: str, minutes: int) -> Dict[str, set
         ip = s.get("src_ip")
         sig = (s.get("alert") or {}).get("signature")
         cls = sigs.get(sig)
+        if since and ip in since and _before(hit["_source"].get("@timestamp"), since[ip]):
+            continue
         if ip and cls:
             out.setdefault(ip, set()).add(cls)
     return out
@@ -66,7 +75,9 @@ def repeat_attackers(client, resp_index: str, ips: List[str], window_min: int) -
         return set()
     q = {"query": {"bool": {"must": [
             _terms("web_attacker_ip.keyword", ips),
-            {"range": {"@timestamp": {"lt": f"now-{window_min}m"}}}]}},
+            {"range": {"@timestamp": {"lt": f"now-{window_min}m"}}}],
+            # [개선 2026.11] 점수 하락 '해소' 줄은 공격 이력이 아니다
+            "must_not": [{"term": {"event_type.keyword": "해소"}}]}},
          "size": 0,
          "aggs": {"ips": {"terms": {"field": "web_attacker_ip.keyword", "size": len(ips)}}}}
     try:
@@ -78,9 +89,9 @@ def repeat_attackers(client, resp_index: str, ips: List[str], window_min: int) -
 
 
 def build_aux(client, events: Dict[str, List[dict]], nginx_index: str,
-              eve_index: str, resp_index: str, window_min: int) -> dict:
+              eve_index: str, resp_index: str, window_min: int, since=None) -> dict:
     ips = list(events.keys())
-    classes = account_classes_by_ip(client, eve_index, window_min)
+    classes = account_classes_by_ip(client, eve_index, window_min, since)
     new_set = new_ips(client, nginx_index, ips, window_min)
     repeat_set = repeat_attackers(client, resp_index, ips, window_min)
     aux = {}

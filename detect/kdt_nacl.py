@@ -8,9 +8,10 @@
 
 - 해제는 원본 responder.unblock_nacl / unblock_nacl_outbound를 그대로 써서 response.log에
   [UNBLOCK-NACL] 증적이 남는다.
-- 데몬은 차단 상태를 메모리에 들고 있고, 재시작하면 조회창(계정 65분·네트워크 7분·업로드 5분)
-  안의 사건을 다시 채점한다. 그래서 해제 후 재시작은 check에서 "재시작 안전"이 나온 뒤에 한다.
-  (원본 '웹_C2_상관분석_구현_검증' 9절의 절차를 명령 하나로 만든 것)
+- [개선 2026.11] 해제할 때 그 IP와 시각을 logs/unblocked.json에 남긴다(unblock_state.py).
+  데몬은 그 IP의 해제 이전 사건을 채점에서 빼므로, 해제 직후 재시작해도 다시 차단하지 않고
+  해제 뒤 새 공격은 다시 차단한다. check도 같은 기준으로 계산한다.
+  (원본에서는 해제 후 재시작을 조회창이 지날 때까지 미뤄야 했다 — '웹_C2_상관분석_구현_검증' 9절)
 """
 import sys
 import warnings
@@ -20,8 +21,9 @@ import urllib3
 urllib3.disable_warnings()   # 자체 서명 인증서 경고 숨김(점검 출력용)
 warnings.filterwarnings("ignore", message=".*verify_certs=False.*")
 
-import config      # noqa: E402
-import responder   # noqa: E402
+import config          # noqa: E402
+import responder       # noqa: E402
+import unblock_state as UB   # noqa: E402
 
 RANGES = [  # (egress, 시작, 끝, 담당)
     (False, 100, 499, "kdt-detect(계정)"),
@@ -61,10 +63,13 @@ def check():
     from upload_scoring import score_uploads
 
     danger = []
+    state = UB.load()
+    if state:
+        print(f"[해제 기록] {len(state)}개 IP — 각 IP의 해제 이전 사건은 채점에서 뺌")
 
     w = detect.FETCH_WINDOW_MIN
-    ev = fetch_recent(detect.NGINX_INDEX, minutes=w)
-    aux = build_aux(client, ev, detect.NGINX_INDEX, detect.EVE_INDEX, detect.RESP_INDEX, w)
+    ev = UB.filter_by_ip(fetch_recent(detect.NGINX_INDEX, minutes=w), state)
+    aux = build_aux(client, ev, detect.NGINX_INDEX, detect.EVE_INDEX, detect.RESP_INDEX, w, since=state)
     acc = {ip: d for ip, d in score_detailed(ev, aux).items() if d["score"] >= T.RECORD_MIN}
     print(f"[계정 {w}분] 기록(20) 이상 {len(acc)}개")
     for ip, d in sorted(acc.items(), key=lambda x: -x[1]["score"]):
@@ -74,8 +79,9 @@ def check():
             danger.append(f"kdt-detect {ip}")
 
     w = network_detect.FETCH_WINDOW_MIN
-    incs = [i for i in score_network(fetch_events(paths.NGINX_ACCESS_INDEX, minutes=w),
-                                     fetch_events(paths.SURICATA_EVE_INDEX, minutes=w))
+    incs = [i for i in score_network(
+                UB.filter_list(fetch_events(paths.NGINX_ACCESS_INDEX, minutes=w), state, ("src_ip",)),
+                UB.filter_list(fetch_events(paths.SURICATA_EVE_INDEX, minutes=w), state, ("dest_ip", "src_ip")))
             if i.score >= T.NET_ALERT_MIN]
     print(f"[네트워크 {w}분] 경보(40) 이상 {len(incs)}개")
     for i in incs:
@@ -87,7 +93,8 @@ def check():
             danger.append(f"kdt-network-detect {i.c2_dest_ip}")
 
     w = T.UPLOAD_FETCH_WINDOW_MIN
-    up = score_uploads(upload_detect._fetch_nginx_uploads(w), upload_detect._fetch_suricata_files(w))
+    up = score_uploads(UB.filter_by_ip(upload_detect._fetch_nginx_uploads(w), state, ts_key="ts"),
+                       UB.filter_by_ip(upload_detect._fetch_suricata_files(w), state, ts_key="ts"))
     up = {ip: d for ip, d in up.items() if d["score"] >= T.UPLOAD_ALERT_MIN}
     print(f"[업로드 {w}분] 경보(40) 이상 {len(up)}개")
     for ip, d in up.items():
@@ -103,9 +110,23 @@ def check():
 
 
 def unblock(way, rule_no):
-    ok = responder.unblock_nacl_outbound(rule_no) if way == "out" else responder.unblock_nacl(rule_no)
-    print("해제 성공" if ok else "해제 실패 — response.log의 오류 확인")
-    return ok
+    egress = way == "out"
+    acl = responder.ec2.describe_network_acls(NetworkAclIds=[config.NACL_ID])["NetworkAcls"][0]
+    cidr = next((e.get("CidrBlock") for e in acl["Entries"]
+                 if e["Egress"] == egress and e["RuleNumber"] == rule_no and e["RuleAction"] == "deny"), None)
+    ok = responder.unblock_nacl_outbound(rule_no) if egress else responder.unblock_nacl(rule_no)
+    if not ok:
+        print("해제 실패 — response.log의 오류 확인")
+        return False
+    print("해제 성공")
+    if cidr and cidr.endswith("/32"):
+        ip = cidr[:-3]
+        ts = UB.record(ip, way, rule_no)
+        responder._log(f"[UNBLOCK-RECORD] {ip} way={way} rule={rule_no} 해제시각={ts.isoformat()} — 이전 사건은 채점 제외")
+        print(f"해제 기록: {ip} (이 시각 이전 사건은 세 데몬 모두 채점에서 뺌 — 바로 재시작해도 됨)")
+    else:
+        print("해제 기록 없음 — 규칙의 CIDR을 찾지 못함(이미 지워졌거나 /32가 아님)")
+    return True
 
 
 def main(argv):
