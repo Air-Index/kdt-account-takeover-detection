@@ -1,0 +1,18 @@
+# R6-05 위장 업로드 — 두 로그를 IP로 묶은 판정 (2026-11-23, 집 IP는 HOME으로 가림, 시각 UTC)
+
+## response.log (관리 EC2)
+2026-11-23T01:48:39.978834 [차단] c2=None web_attacker=HOME (60) | files=invoice.pdf.php | 업로드검증우회: 화이트리스트 밖 확장자 업로드 수용: invoice.pdf.php; 이중 확장자(위장) 탐지
+2026-11-23T01:48:40.125932 [BLOCK-NACL] HOME rule=900
+(01:48:01 report.pdf 업로드 뒤에는 판정 줄 없음)
+
+## suricata-eve fileinfo — 파일명은 여기서만 알 수 있다 (nginx 로그엔 본문이 없음)
+{"src_ip":"HOME","@timestamp":"2026-11-23T01:48:01.259Z","dest_ip":"10.27.10.187","fileinfo":{"filename":"report.pdf","size":19},"http":{"url":"/file-upload"}}
+{"src_ip":"HOME","@timestamp":"2026-11-23T01:48:01.259Z","dest_ip":"10.27.20.185","fileinfo":{"filename":"report.pdf","size":19},"http":{"url":"/file-upload"}}
+{"src_ip":"HOME","@timestamp":"2026-11-23T01:48:26.948Z","dest_ip":"10.27.20.185","fileinfo":{"filename":"invoice.pdf.php","size":19},"http":{"url":"/file-upload"}}
+{"src_ip":"HOME","@timestamp":"2026-11-23T01:48:26.948Z","dest_ip":"10.27.10.187","fileinfo":{"filename":"invoice.pdf.php","size":19},"http":{"url":"/file-upload"}}
+→ 단일 NIC라 같은 파일이 DNAT 전(10.27.10.187)·후(10.27.20.185) 두 번 보임. 점수는 파일명 집합으로 계산해 영향 없음
+
+## nginx-access — 업로드 요청과 수용(204)
+{"src_ip":"HOME","@timestamp":"2026-11-23T01:48:01.000Z","request_length":"427","request_uri":"/file-upload","status":"204"}
+{"src_ip":"HOME","@timestamp":"2026-11-23T01:48:26.000Z","request_length":"441","request_uri":"/file-upload","status":"204"}
+→ 2회 < 반복 기준 3회, 크기 100KB 이하 → 점수는 확장자 40 + 이중 확장자 20 = 60(차단)
