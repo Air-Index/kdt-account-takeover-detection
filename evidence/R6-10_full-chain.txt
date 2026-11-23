@@ -1,0 +1,21 @@
+# R6-10 계정 탈취 풀체인 (admin04) — 2026-11-23, 집 IP HOME, NACL ID 가림. 내 PC 시각 KST, 서버 로그 UTC(+9)
+
+## 내 PC (승인된 시험 IP)
+11:50:31  POST /rest/user/login admin04 틀린 비밀번호 10회 → 401 ×10
+11:50:36  POST /rest/user/login admin04 (시드의 시험용 비밀번호) → 200
+11:50:42  GET /api/Users (로그인 토큰) → 200
+
+## Suricata (요청 본문에서 계정명 식별 — nginx 로그엔 본문이 없음)
+{"src_ip":"HOME","@timestamp":"2026-11-23T02:50:30.704Z","alert":{"signature_id":1000404,"signature":"KDT Admin Login: admin04@kdt.local"},"dest_ip":"10.27.10.187"}
+(룰의 threshold limit 30초 1회 → 첫 시도에서 1건)
+
+## response.log — 데몬 주기(10초)마다 한 단계씩
+2026-11-23T02:50:33.047022 [기록] c2=None web_attacker=HOME (20) | BF의심+20
+2026-11-23T02:50:43.062242 [경보] c2=None web_attacker=HOME (50) | BF의심+20, 성공전환+10, 관리자로그인+20
+2026-11-23T02:50:53.075025 [차단] c2=None web_attacker=HOME (85) | BF의심+20, 성공전환+10, 관리자로그인+20, 민감API+35
+2026-11-23T02:50:53.239773 [BLOCK-NACL] HOME rule=100
+
+## 점수
+실패 10회(1분 창 의심) 20 → + 성공 전환 10 + 관리자 계정(Suricata 1000404, BF 연계 성공) 20 = 50
+→ + 성공 6초 뒤 민감 API 조회: 기본 20 + 5분 이내 보너스 15 = 85
+단위테스트 09(30)·15(50)·11(65, 관리자 없음)과 같은 계산. 첫 실패부터 차단까지 22초
