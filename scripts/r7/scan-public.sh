@@ -7,6 +7,8 @@
 # - 이미지(이진 파일)는 검사하지 않는다(-I) → 이미지는 사람이 눈으로 확인(가이드 R7-2)
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+# 이 스크립트 자신은 검사 패턴 정의(예: aws_secret_access_key 정규식)를 담고 있어 제외한다
+SELF=":(exclude)scripts/r7/scan-public.sh"
 
 names=(); vals=(); modes=()
 add() { [ -n "${2:-}" ] && { names+=("$1"); vals+=("$2"); modes+=("$3"); }; }
@@ -32,9 +34,9 @@ bad=0
 printf '%-28s %s\n' "검사 항목" "현재 / 이력"
 for k in "${!names[@]}"; do
   m=${modes[$k]}; v=${vals[$k]}
-  now=$(git grep -I -c -"$m" -e "$v" -- . 2>/dev/null | awk -F: '{s += $NF} END {print s + 0}')
+  now=$(git grep -I -c -"$m" -e "$v" -- . "$SELF" 2>/dev/null | awk -F: '{s += $NF} END {print s + 0}')
   # shellcheck disable=SC2086
-  hist=$(git grep -I -l -"$m" -e "$v" $revs -- . 2>/dev/null | cut -d: -f1 | sort -u | wc -l)
+  hist=$(git grep -I -l -"$m" -e "$v" $revs -- . "$SELF" 2>/dev/null | cut -d: -f1 | sort -u | wc -l)
   mark="ok"; { [ "$now" -gt 0 ] || [ "$hist" -gt 0 ]; } && { mark="!!"; bad=1; }
   printf '%-28s %s곳 / 커밋 %s개  %s\n' "${names[$k]}" "$now" "$hist" "$mark"
 done
