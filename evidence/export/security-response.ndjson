@@ -143,7 +143,7 @@
 {"_index":"security-response","@timestamp":"2026-11-23T04:02:36.390Z","log_time":"2026-11-23T04:02:36.389706","event_type":"경보-차단보류","c2_dest_ip":"175.195.167.194","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 175.195.167.194로 신규 아웃바운드; 5분 내 동일 목적지 재연결 4건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
 {"_index":"security-response","@timestamp":"2026-11-23T04:02:57.622Z","log":"2026-11-23T04:02:57.622176 [STATE-RECONCILE] account inbound restored=0 next_rule=100"}
 {"_index":"security-response","@timestamp":"2026-11-23T04:02:57.622Z","log":"2026-11-23T04:02:57.622422 === detect 시작 (확정본 v3 반영) ==="}
-{"_index":"security-response","@timestamp":"2026-11-23T04:03:07.710Z","log_time":"2026-11-23T04:03:07.710338","event_type":"즉시차단+잠금","c2_dest_ip":"None","web_attacker_ip":"HOME_IP","threat_score":100,"reasons":"허니토큰+100"}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T04:03:07.710Z","log_time":"2026-11-23T04:03:07.710338","event_type":"즉시차단+잠금","c2_dest_ip":"None","web_attacker_ip":"HOME_IP","threat_score":100,"reasons":"허니토큰+100"}
 {"_index":"security-response","@timestamp":"2026-11-23T04:03:07.825Z","log":"2026-11-23T04:03:07.824963 [BLOCK-NACL] HOME_IP rule=100"}
 {"_index":"security-response","@timestamp":"2026-11-23T04:03:07.825Z","log":"2026-11-23T04:03:07.825140 [LOCK-ACCOUNT] HOME_IP (구현 필요: 애플리케이션 잠금 API 연동)"}
 {"_index":"security-response","@timestamp":"2026-11-23T04:05:22.136Z","log":"2026-11-23T04:05:22.136042 [UNBLOCK-NACL] rule=100"}
@@ -153,3 +153,406 @@
 {"_index":"security-response","@timestamp":"2026-11-23T05:37:49.087Z","log":"2026-11-23T05:37:49.087532 === detect 시작 (확정본 v3 반영) ==="}
 {"_index":"security-response","@timestamp":"2026-11-23T05:37:49.103Z","log":"2026-11-23T05:37:49.101395 [STATE-RECONCILE] net web=0 c2=0 next_in=500 next_out=100"}
 {"_index":"security-response","@timestamp":"2026-11-23T05:37:49.103Z","log":"2026-11-23T05:37:49.103247 === network_detect 시작 ==="}
+{"_index":"security-response","@timestamp":"2026-11-23T05:38:40.837Z","log_time":"2026-11-23T05:38:40.837138","event_type":"경보-차단보류","c2_dest_ip":"91.189.91.157","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 91.189.91.157로 신규 아웃바운드; 5분 내 동일 목적지 재연결 5건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:39:00.891Z","log_time":"2026-11-23T05:39:00.891152","event_type":"경보-차단보류","c2_dest_ip":"185.125.190.106","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 185.125.190.106로 신규 아웃바운드; 5분 내 동일 목적지 재연결 4건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:40:31.076Z","log_time":"2026-11-23T05:40:31.076443","event_type":"경보-차단보류","c2_dest_ip":"ff02:0000:0000:0000:0000:0000:0000:0002","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 ff02:0000:0000:0000:0000:0000:0000:0002로 신규 아웃바운드; 5분 내 동일 목적지 재연결 3건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:42:51.327Z","log_time":"2026-11-23T05:42:51.327539","event_type":"경보-차단보류","c2_dest_ip":"115.15.44.33","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 115.15.44.33로 신규 아웃바운드; 5분 내 동일 목적지 재연결 4건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:42:51.327Z","log_time":"2026-11-23T05:42:51.327725","event_type":"경보-차단보류","c2_dest_ip":"121.174.142.82","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 121.174.142.82로 신규 아웃바운드; 5분 내 동일 목적지 재연결 4건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:42:51.328Z","log_time":"2026-11-23T05:42:51.327807","event_type":"경보-차단보류","c2_dest_ip":"185.125.190.56","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 185.125.190.56로 신규 아웃바운드; 5분 내 동일 목적지 재연결 4건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:42:51.328Z","log_time":"2026-11-23T05:42:51.327893","event_type":"경보-차단보류","c2_dest_ip":"121.174.142.81","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 121.174.142.81로 신규 아웃바운드; 5분 내 동일 목적지 재연결 3건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:42:51.328Z","log_time":"2026-11-23T05:42:51.327957","event_type":"경보-차단보류","c2_dest_ip":"122.45.50.24","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 122.45.50.24로 신규 아웃바운드; 5분 내 동일 목적지 재연결 3건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:42:51.328Z","log_time":"2026-11-23T05:42:51.328155","event_type":"경보-차단보류","c2_dest_ip":"185.125.190.57","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 185.125.190.57로 신규 아웃바운드; 5분 내 동일 목적지 재연결 4건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:42:51.328Z","log_time":"2026-11-23T05:42:51.328226","event_type":"경보-차단보류","c2_dest_ip":"185.125.190.58","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 185.125.190.58로 신규 아웃바운드; 5분 내 동일 목적지 재연결 3건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:43:01.347Z","log_time":"2026-11-23T05:43:01.346683","event_type":"경보-차단보류","c2_dest_ip":"211.222.238.30","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 211.222.238.30로 신규 아웃바운드; 5분 내 동일 목적지 재연결 7건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:43:01.347Z","log_time":"2026-11-23T05:43:01.346873","event_type":"경보-차단보류","c2_dest_ip":"121.134.215.104","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 121.134.215.104로 신규 아웃바운드; 5분 내 동일 목적지 재연결 4건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:43:11.368Z","log_time":"2026-11-23T05:43:11.367963","event_type":"경보-차단보류","c2_dest_ip":"194.0.5.123","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 194.0.5.123로 신규 아웃바운드; 5분 내 동일 목적지 재연결 8건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:43:11.368Z","log_time":"2026-11-23T05:43:11.368205","event_type":"경보-차단보류","c2_dest_ip":"211.108.117.211","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 211.108.117.211로 신규 아웃바운드; 5분 내 동일 목적지 재연결 8건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:11.706Z","log":"2026-11-23T05:55:11.702311 === upload_detect 시작 ==="}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:11.958Z","log":"2026-11-23T05:55:11.958228 [STATE-RECONCILE] upload restored=0 next_rule=900"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:11.958Z","log":"2026-11-23T05:55:11.957530 [STATE-RECONCILE] net web=0 c2=0 next_in=500 next_out=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:11.959Z","log":"2026-11-23T05:55:11.959060 === network_detect 시작 ==="}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:11.988Z","log":"2026-11-23T05:55:11.987053 [STATE-RECONCILE] account inbound restored=0 next_rule=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:11.988Z","log":"2026-11-23T05:55:11.987903 === detect 시작 (확정본 v3 반영) ==="}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:43.779Z","log_time":"2026-11-23T05:55:43.779271","event_type":"경보-차단보류","c2_dest_ip":"185.125.190.57","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 185.125.190.57로 신규 아웃바운드; 5분 내 동일 목적지 재연결 6건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:43.781Z","log_time":"2026-11-23T05:55:43.779465","event_type":"경보-차단보류","c2_dest_ip":"91.189.91.157","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 91.189.91.157로 신규 아웃바운드; 5분 내 동일 목적지 재연결 5건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:43.781Z","log_time":"2026-11-23T05:55:43.779566","event_type":"경보-차단보류","c2_dest_ip":"121.174.142.81","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 121.174.142.81로 신규 아웃바운드; 5분 내 동일 목적지 재연결 4건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:43.781Z","log_time":"2026-11-23T05:55:43.779644","event_type":"경보-차단보류","c2_dest_ip":"121.174.142.82","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 121.174.142.82로 신규 아웃바운드; 5분 내 동일 목적지 재연결 6건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:43.782Z","log_time":"2026-11-23T05:55:43.779711","event_type":"경보-차단보류","c2_dest_ip":"185.125.190.58","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 185.125.190.58로 신규 아웃바운드; 5분 내 동일 목적지 재연결 6건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:43.782Z","log_time":"2026-11-23T05:55:43.779767","event_type":"경보-차단보류","c2_dest_ip":"185.125.190.56","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 185.125.190.56로 신규 아웃바운드; 5분 내 동일 목적지 재연결 6건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:43.782Z","log_time":"2026-11-23T05:55:43.779807","event_type":"경보-차단보류","c2_dest_ip":"211.222.238.30","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 211.222.238.30로 신규 아웃바운드; 5분 내 동일 목적지 재연결 4건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:53.823Z","log_time":"2026-11-23T05:55:53.823077","event_type":"경보-차단보류","c2_dest_ip":"115.15.44.33","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 115.15.44.33로 신규 아웃바운드; 5분 내 동일 목적지 재연결 6건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:53.823Z","log_time":"2026-11-23T05:55:53.823269","event_type":"경보-차단보류","c2_dest_ip":"122.45.50.24","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 122.45.50.24로 신규 아웃바운드; 5분 내 동일 목적지 재연결 6건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:53.823Z","log_time":"2026-11-23T05:55:53.823363","event_type":"경보-차단보류","c2_dest_ip":"121.134.215.104","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 121.134.215.104로 신규 아웃바운드; 5분 내 동일 목적지 재연결 12건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:53.823Z","log_time":"2026-11-23T05:55:53.823475","event_type":"경보-차단보류","c2_dest_ip":"194.0.5.123","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 194.0.5.123로 신규 아웃바운드; 5분 내 동일 목적지 재연결 12건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:55:53.823Z","log_time":"2026-11-23T05:55:53.823557","event_type":"경보-차단보류","c2_dest_ip":"211.108.117.211","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 211.108.117.211로 신규 아웃바운드; 5분 내 동일 목적지 재연결 12건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:56:24.011Z","log_time":"2026-11-23T05:56:24.011163","event_type":"경보-차단보류","c2_dest_ip":"185.125.190.107","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 185.125.190.107로 신규 아웃바운드; 5분 내 동일 목적지 재연결 3건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:56:24.011Z","log_time":"2026-11-23T05:56:24.011363","event_type":"경보-차단보류","c2_dest_ip":"185.125.190.108","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 185.125.190.108로 신규 아웃바운드; 5분 내 동일 목적지 재연결 3건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:57:24.189Z","log_time":"2026-11-23T05:57:24.188767","event_type":"경보-차단보류","c2_dest_ip":"43.202.71.135","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 43.202.71.135로 신규 아웃바운드; 5분 내 동일 목적지 재연결 5건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T05:57:54.243Z","log_time":"2026-11-23T05:57:54.243709","event_type":"경보-차단보류","c2_dest_ip":"ff02:0000:0000:0000:0000:0000:0000:0002","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 ff02:0000:0000:0000:0000:0000:0000:0002로 신규 아웃바운드; 5분 내 동일 목적지 재연결 3건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:00:14.496Z","log_time":"2026-11-23T06:00:14.496058","event_type":"경보-차단보류","c2_dest_ip":"175.195.167.194","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 175.195.167.194로 신규 아웃바운드; 5분 내 동일 목적지 재연결 3건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:00:24.523Z","log_time":"2026-11-23T06:00:24.522472","event_type":"경보-차단보류","c2_dest_ip":"193.123.243.2","web_attacker_ip":"None","threat_score":40,"reasons":"허용목록 외 목적지 193.123.243.2로 신규 아웃바운드; 5분 내 동일 목적지 재연결 3건 | 고위험 시그니처 미확인이라 자동 차단은 보류함 (수동 확인 필요)"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:03:45.989Z","log":"2026-11-23T06:03:45.988700 [STATE-RECONCILE] account inbound restored=0 next_rule=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:03:45.989Z","log":"2026-11-23T06:03:45.988944 === detect 시작 (확정본 v3 반영) ==="}
+{"_index":"security-response","@timestamp":"2026-11-23T06:03:46.003Z","log":"2026-11-23T06:03:46.003234 === upload_detect 시작 ==="}
+{"_index":"security-response","@timestamp":"2026-11-23T06:03:46.022Z","log":"2026-11-23T06:03:46.022161 [STATE-RECONCILE] net web=0 c2=0 next_in=500 next_out=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:03:46.022Z","log":"2026-11-23T06:03:46.022394 === network_detect 시작 ==="}
+{"_index":"security-response","@timestamp":"2026-11-23T06:03:46.112Z","log":"2026-11-23T06:03:46.112407 [STATE-RECONCILE] upload restored=0 next_rule=900"}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T06:04:26.397Z","log_time":"2026-11-23T06:04:26.396927","event_type":"즉시차단+잠금","c2_dest_ip":"None","web_attacker_ip":"HOME_IP","threat_score":120,"reasons":"허니토큰+100, 재공격이력+20"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:04:26.497Z","log":"2026-11-23T06:04:26.497339 [BLOCK-NACL] HOME_IP rule=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:04:26.497Z","log":"2026-11-23T06:04:26.497736 [LOCK-ACCOUNT] HOME_IP (구현 필요: 애플리케이션 잠금 API 연동)"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:04:45.852Z","log":"2026-11-23T06:04:45.852588 [UNBLOCK-NACL] rule=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:04:45.853Z","log":"2026-11-23T06:04:45.853029 [UNBLOCK-RECORD] HOME_IP way=in rule=100 해제시각=2026-11-23T06:04:45.852772+00:00 — 이전 사건은 채점 제외"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:04:46.523Z","log":"2026-11-23T06:04:46.523709 [UNBLOCK-ACK] HOME_IP 해제 기록 확인 — 해제 이전 사건은 채점 제외, 메모리 초기화"}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T06:05:06.576Z","log_time":"2026-11-23T06:05:06.575897","event_type":"즉시차단+잠금","c2_dest_ip":"None","web_attacker_ip":"HOME_IP","threat_score":120,"reasons":"허니토큰+100, 재공격이력+20"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:05:06.691Z","log":"2026-11-23T06:05:06.691698 [BLOCK-NACL] HOME_IP rule=101"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:05:06.691Z","log":"2026-11-23T06:05:06.691870 [LOCK-ACCOUNT] HOME_IP (구현 필요: 애플리케이션 잠금 API 연동)"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:05:38.890Z","log":"2026-11-23T06:05:38.890195 [UNBLOCK-NACL] rule=101"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:05:38.890Z","log":"2026-11-23T06:05:38.890812 [UNBLOCK-RECORD] HOME_IP way=in rule=101 해제시각=2026-11-23T06:05:38.890400+00:00 — 이전 사건은 채점 제외"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:05:39.642Z","log":"2026-11-23T06:05:39.642082 [STATE-RECONCILE] account inbound restored=0 next_rule=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:05:39.642Z","log":"2026-11-23T06:05:39.642278 === detect 시작 (확정본 v3 반영) ==="}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T06:06:29.774Z","log_time":"2026-11-23T06:06:29.773712","event_type":"기록","c2_dest_ip":"None","web_attacker_ip":"HOME_IP","threat_score":20,"reasons":"재공격이력+20"}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T06:34:13.155Z","log_time":"2026-11-23T06:34:13.154920","event_type":"경보","c2_dest_ip":"None","web_attacker_ip":"10.27.30.62","threat_score":40,"reasons":"BF위험+40"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:35:53.343Z","log":"2026-11-23T06:35:53.342830 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T06:35:53.343Z","log_time":"2026-11-23T06:35:53.342658","event_type":"차단","c2_dest_ip":"None","web_attacker_ip":"10.27.30.62","threat_score":60,"reasons":"BF고위험+60"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:36:03.362Z","log":"2026-11-23T06:36:03.362134 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:36:13.381Z","log":"2026-11-23T06:36:13.381172 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:36:23.399Z","log":"2026-11-23T06:36:23.398934 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:36:33.416Z","log":"2026-11-23T06:36:33.415768 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:36:43.434Z","log":"2026-11-23T06:36:43.434682 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:36:53.458Z","log":"2026-11-23T06:36:53.458034 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T06:37:03.476Z","log_time":"2026-11-23T06:37:03.476667","event_type":"차단","c2_dest_ip":"None","web_attacker_ip":"HOME_IP","threat_score":80,"reasons":"BF고위험+60, 재공격이력+20"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:03.625Z","log":"2026-11-23T06:37:03.625118 [BLOCK-NACL] HOME_IP rule=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:03.625Z","log":"2026-11-23T06:37:03.625292 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:13.644Z","log":"2026-11-23T06:37:13.644526 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:23.664Z","log":"2026-11-23T06:37:23.664302 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:33.684Z","log":"2026-11-23T06:37:33.684674 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:36.809Z","log":"2026-11-23T06:37:36.809415 [UNBLOCK-NACL] rule=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:36.810Z","log":"2026-11-23T06:37:36.810073 [UNBLOCK-RECORD] HOME_IP way=in rule=100 해제시각=2026-11-23T06:37:36.809702+00:00 — 이전 사건은 채점 제외"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:43.685Z","log":"2026-11-23T06:37:43.685145 [UNBLOCK-ACK] HOME_IP 해제 기록 확인 — 해제 이전 사건은 채점 제외, 메모리 초기화"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:43.703Z","log":"2026-11-23T06:37:43.703085 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:37:53.723Z","log":"2026-11-23T06:37:53.723672 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:38:03.744Z","log":"2026-11-23T06:38:03.743324 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:38:13.762Z","log":"2026-11-23T06:38:13.761764 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:38:23.778Z","log":"2026-11-23T06:38:23.778404 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:38:33.798Z","log":"2026-11-23T06:38:33.798321 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:38:43.815Z","log":"2026-11-23T06:38:43.814807 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:38:53.835Z","log":"2026-11-23T06:38:53.834874 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:39:03.852Z","log":"2026-11-23T06:39:03.851898 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:39:13.870Z","log":"2026-11-23T06:39:13.869443 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:39:23.886Z","log":"2026-11-23T06:39:23.886384 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:39:33.905Z","log":"2026-11-23T06:39:33.904826 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:39:43.925Z","log":"2026-11-23T06:39:43.924979 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:39:53.941Z","log":"2026-11-23T06:39:53.941558 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:40:03.960Z","log":"2026-11-23T06:40:03.960169 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:40:13.978Z","log":"2026-11-23T06:40:13.977938 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:40:23.994Z","log":"2026-11-23T06:40:23.994420 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:40:34.019Z","log":"2026-11-23T06:40:34.019145 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:40:44.047Z","log":"2026-11-23T06:40:44.046902 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T06:40:44.047Z","log_time":"2026-11-23T06:40:44.046725","event_type":"기록","c2_dest_ip":"None","web_attacker_ip":"HOME_IP","threat_score":20,"reasons":"BF의심+20"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:40:54.066Z","log":"2026-11-23T06:40:54.066028 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:41:04.088Z","log":"2026-11-23T06:41:04.087948 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:41:14.107Z","log":"2026-11-23T06:41:14.106565 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:41:24.126Z","log":"2026-11-23T06:41:24.125952 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:41:34.145Z","log":"2026-11-23T06:41:34.145431 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:41:44.163Z","log":"2026-11-23T06:41:44.162743 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:41:54.181Z","log":"2026-11-23T06:41:54.181215 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:42:04.199Z","log":"2026-11-23T06:42:04.199243 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:42:14.218Z","log":"2026-11-23T06:42:14.218148 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:42:24.236Z","log":"2026-11-23T06:42:24.236574 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:42:34.255Z","log":"2026-11-23T06:42:34.255538 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:42:44.274Z","log":"2026-11-23T06:42:44.274409 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:42:54.291Z","log":"2026-11-23T06:42:54.291725 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:43:04.314Z","log":"2026-11-23T06:43:04.313958 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:43:14.332Z","log":"2026-11-23T06:43:14.332031 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:43:24.349Z","log":"2026-11-23T06:43:24.349440 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:43:34.368Z","log":"2026-11-23T06:43:34.368711 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:43:44.386Z","log":"2026-11-23T06:43:44.386325 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:43:54.407Z","log":"2026-11-23T06:43:54.406919 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:44:04.425Z","log":"2026-11-23T06:44:04.424920 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:44:14.443Z","log":"2026-11-23T06:44:14.443051 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:44:24.462Z","log":"2026-11-23T06:44:24.462181 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:44:34.486Z","log":"2026-11-23T06:44:34.486072 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:44:44.507Z","log":"2026-11-23T06:44:44.507044 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:44:54.526Z","log":"2026-11-23T06:44:54.526081 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:45:04.551Z","log":"2026-11-23T06:45:04.550734 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:54:58.315Z","log":"2026-11-23T06:54:58.313839 === upload_detect 시작 ==="}
+{"_index":"security-response","@timestamp":"2026-11-23T06:54:58.508Z","log":"2026-11-23T06:54:58.506879 [STATE-RECONCILE] upload restored=0 next_rule=900"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:54:58.661Z","log":"2026-11-23T06:54:58.660233 [STATE-RECONCILE] account inbound restored=0 next_rule=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:54:58.661Z","log":"2026-11-23T06:54:58.661581 === detect 시작 (확정본 v3 반영) ==="}
+{"_index":"security-response","@timestamp":"2026-11-23T06:54:58.668Z","log":"2026-11-23T06:54:58.667060 [STATE-RECONCILE] net web=0 c2=0 next_in=500 next_out=100"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:54:58.669Z","log":"2026-11-23T06:54:58.669155 === network_detect 시작 ==="}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T06:55:31.032Z","log_time":"2026-11-23T06:55:31.032532","event_type":"기록","c2_dest_ip":"None","web_attacker_ip":"HOME_IP","threat_score":20,"reasons":"BF의심+20"}
+{"_index":"security-response-archive","@timestamp":"2026-11-23T06:55:31.032Z","log_time":"2026-11-23T06:55:31.032709","event_type":"차단","c2_dest_ip":"None","web_attacker_ip":"10.27.30.62","threat_score":60,"reasons":"BF고위험+60"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:55:31.033Z","log":"2026-11-23T06:55:31.032788 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:55:41.083Z","log":"2026-11-23T06:55:41.083673 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:55:51.145Z","log":"2026-11-23T06:55:51.145621 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:56:01.201Z","log":"2026-11-23T06:56:01.201293 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:56:11.257Z","log":"2026-11-23T06:56:11.257071 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:56:21.294Z","log":"2026-11-23T06:56:21.294688 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:56:31.336Z","log":"2026-11-23T06:56:31.336085 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:56:41.373Z","log":"2026-11-23T06:56:41.373665 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:56:51.409Z","log":"2026-11-23T06:56:51.409342 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:57:01.454Z","log":"2026-11-23T06:57:01.454147 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:57:11.502Z","log":"2026-11-23T06:57:11.501978 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:57:21.543Z","log":"2026-11-23T06:57:21.542878 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:57:31.576Z","log":"2026-11-23T06:57:31.576142 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:57:41.613Z","log":"2026-11-23T06:57:41.613167 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:57:51.654Z","log":"2026-11-23T06:57:51.653757 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:58:01.693Z","log":"2026-11-23T06:58:01.693469 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:58:11.727Z","log":"2026-11-23T06:58:11.726153 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:58:21.768Z","log":"2026-11-23T06:58:21.767794 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:58:31.804Z","log":"2026-11-23T06:58:31.803792 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:58:41.835Z","log":"2026-11-23T06:58:41.835510 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:58:51.867Z","log":"2026-11-23T06:58:51.867445 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:59:01.905Z","log":"2026-11-23T06:59:01.905297 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:59:11.941Z","log":"2026-11-23T06:59:11.941032 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:59:21.970Z","log":"2026-11-23T06:59:21.970021 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:59:32.000Z","log":"2026-11-23T06:59:32.000653 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:59:42.036Z","log":"2026-11-23T06:59:42.036206 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T06:59:52.065Z","log":"2026-11-23T06:59:52.065297 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:00:02.103Z","log":"2026-11-23T07:00:02.102556 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:00:12.130Z","log":"2026-11-23T07:00:12.130074 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:00:22.162Z","log":"2026-11-23T07:00:22.162160 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:00:32.198Z","log":"2026-11-23T07:00:32.198354 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:00:42.236Z","log":"2026-11-23T07:00:42.236689 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:00:52.268Z","log":"2026-11-23T07:00:52.268038 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:01:02.305Z","log":"2026-11-23T07:01:02.304847 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:01:12.335Z","log":"2026-11-23T07:01:12.334769 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:01:22.364Z","log":"2026-11-23T07:01:22.364052 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:01:32.396Z","log":"2026-11-23T07:01:32.395949 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:01:42.426Z","log":"2026-11-23T07:01:42.425794 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:01:52.455Z","log":"2026-11-23T07:01:52.453696 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:02:02.497Z","log":"2026-11-23T07:02:02.496376 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:02:12.521Z","log":"2026-11-23T07:02:12.521027 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:02:22.550Z","log":"2026-11-23T07:02:22.550332 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:02:32.581Z","log":"2026-11-23T07:02:32.581409 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:02:42.610Z","log":"2026-11-23T07:02:42.610364 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:02:52.640Z","log":"2026-11-23T07:02:52.640170 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:03:02.670Z","log":"2026-11-23T07:03:02.670306 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:03:12.698Z","log":"2026-11-23T07:03:12.697825 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:03:22.725Z","log":"2026-11-23T07:03:22.725667 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:03:32.752Z","log":"2026-11-23T07:03:32.752428 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:03:42.778Z","log":"2026-11-23T07:03:42.777938 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:03:52.801Z","log":"2026-11-23T07:03:52.800779 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:04:02.826Z","log":"2026-11-23T07:04:02.826181 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:04:12.850Z","log":"2026-11-23T07:04:12.850214 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:04:22.875Z","log":"2026-11-23T07:04:22.874863 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:04:32.907Z","log":"2026-11-23T07:04:32.907416 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:04:42.932Z","log":"2026-11-23T07:04:42.932095 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:04:52.961Z","log":"2026-11-23T07:04:52.961601 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:05:02.993Z","log":"2026-11-23T07:05:02.992366 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:05:13.025Z","log":"2026-11-23T07:05:13.025353 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:05:23.057Z","log":"2026-11-23T07:05:23.057268 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:05:33.082Z","log":"2026-11-23T07:05:33.082224 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:05:43.106Z","log":"2026-11-23T07:05:43.106155 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:05:53.128Z","log":"2026-11-23T07:05:53.128713 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:06:03.153Z","log":"2026-11-23T07:06:03.152936 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:06:13.176Z","log":"2026-11-23T07:06:13.176720 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:06:23.202Z","log":"2026-11-23T07:06:23.202348 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:06:33.224Z","log":"2026-11-23T07:06:33.224645 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:06:43.246Z","log":"2026-11-23T07:06:43.246544 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:06:53.270Z","log":"2026-11-23T07:06:53.270647 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:07:03.296Z","log":"2026-11-23T07:07:03.296093 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:07:13.318Z","log":"2026-11-23T07:07:13.317897 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:07:23.340Z","log":"2026-11-23T07:07:23.340468 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:07:33.362Z","log":"2026-11-23T07:07:33.361907 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:07:43.384Z","log":"2026-11-23T07:07:43.384503 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:07:53.410Z","log":"2026-11-23T07:07:53.410425 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:08:03.438Z","log":"2026-11-23T07:08:03.438268 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:08:13.459Z","log":"2026-11-23T07:08:13.458998 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:08:23.482Z","log":"2026-11-23T07:08:23.482505 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:08:33.503Z","log":"2026-11-23T07:08:33.503349 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:08:43.523Z","log":"2026-11-23T07:08:43.523528 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:08:53.544Z","log":"2026-11-23T07:08:53.544620 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:09:03.566Z","log":"2026-11-23T07:09:03.565816 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:09:13.592Z","log":"2026-11-23T07:09:13.592189 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:09:23.615Z","log":"2026-11-23T07:09:23.615720 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:09:33.637Z","log":"2026-11-23T07:09:33.637078 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:09:43.657Z","log":"2026-11-23T07:09:43.656865 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:09:53.678Z","log":"2026-11-23T07:09:53.678219 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:10:03.699Z","log":"2026-11-23T07:10:03.699284 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:10:13.722Z","log":"2026-11-23T07:10:13.722558 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:10:23.744Z","log":"2026-11-23T07:10:23.744409 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:10:33.768Z","log":"2026-11-23T07:10:33.768661 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:10:43.792Z","log":"2026-11-23T07:10:43.792159 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:10:53.814Z","log":"2026-11-23T07:10:53.814051 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:11:03.834Z","log":"2026-11-23T07:11:03.833749 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:11:13.853Z","log":"2026-11-23T07:11:13.853035 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:11:23.874Z","log":"2026-11-23T07:11:23.874496 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:11:33.894Z","log":"2026-11-23T07:11:33.893993 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:11:43.912Z","log":"2026-11-23T07:11:43.912090 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:11:53.932Z","log":"2026-11-23T07:11:53.932165 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:12:03.952Z","log":"2026-11-23T07:12:03.952370 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:12:13.972Z","log":"2026-11-23T07:12:13.972464 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:12:23.991Z","log":"2026-11-23T07:12:23.991449 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:12:34.010Z","log":"2026-11-23T07:12:34.010436 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:12:44.029Z","log":"2026-11-23T07:12:44.029603 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:12:54.048Z","log":"2026-11-23T07:12:54.048472 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:13:04.069Z","log":"2026-11-23T07:13:04.068873 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:13:14.095Z","log":"2026-11-23T07:13:14.095646 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:13:24.117Z","log":"2026-11-23T07:13:24.117207 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:13:34.143Z","log":"2026-11-23T07:13:34.143391 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:13:44.167Z","log":"2026-11-23T07:13:44.166726 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:13:54.197Z","log":"2026-11-23T07:13:54.192787 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:14:04.218Z","log":"2026-11-23T07:14:04.218319 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:14:14.239Z","log":"2026-11-23T07:14:14.239277 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:14:24.257Z","log":"2026-11-23T07:14:24.257707 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:14:34.279Z","log":"2026-11-23T07:14:34.279391 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:14:44.298Z","log":"2026-11-23T07:14:44.298728 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:14:54.318Z","log":"2026-11-23T07:14:54.318102 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:15:04.341Z","log":"2026-11-23T07:15:04.341260 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:15:14.360Z","log":"2026-11-23T07:15:14.359810 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:15:24.378Z","log":"2026-11-23T07:15:24.378346 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:15:34.398Z","log":"2026-11-23T07:15:34.398351 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:15:44.418Z","log":"2026-11-23T07:15:44.417941 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:15:54.437Z","log":"2026-11-23T07:15:54.437450 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:16:04.462Z","log":"2026-11-23T07:16:04.461897 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:16:14.481Z","log":"2026-11-23T07:16:14.481133 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:16:24.502Z","log":"2026-11-23T07:16:24.502584 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:16:34.523Z","log":"2026-11-23T07:16:34.523122 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:16:44.549Z","log":"2026-11-23T07:16:44.548994 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:16:54.569Z","log":"2026-11-23T07:16:54.569167 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:17:04.588Z","log":"2026-11-23T07:17:04.588494 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:17:14.610Z","log":"2026-11-23T07:17:14.610062 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:17:24.631Z","log":"2026-11-23T07:17:24.631428 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:17:34.651Z","log":"2026-11-23T07:17:34.651062 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:17:44.673Z","log":"2026-11-23T07:17:44.672784 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:17:54.691Z","log":"2026-11-23T07:17:54.691447 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:18:04.711Z","log":"2026-11-23T07:18:04.711702 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:18:14.731Z","log":"2026-11-23T07:18:14.731181 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:18:24.750Z","log":"2026-11-23T07:18:24.750170 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:18:34.768Z","log":"2026-11-23T07:18:34.768320 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:18:44.786Z","log":"2026-11-23T07:18:44.786370 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:18:54.807Z","log":"2026-11-23T07:18:54.807627 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:19:04.829Z","log":"2026-11-23T07:19:04.829724 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:19:14.847Z","log":"2026-11-23T07:19:14.847712 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:19:24.866Z","log":"2026-11-23T07:19:24.866113 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:19:34.883Z","log":"2026-11-23T07:19:34.882778 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:19:44.900Z","log":"2026-11-23T07:19:44.900667 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:19:54.918Z","log":"2026-11-23T07:19:54.917939 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:20:04.936Z","log":"2026-11-23T07:20:04.936282 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:20:14.958Z","log":"2026-11-23T07:20:14.957744 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:20:24.976Z","log":"2026-11-23T07:20:24.975802 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:20:34.999Z","log":"2026-11-23T07:20:34.998724 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:20:45.016Z","log":"2026-11-23T07:20:45.016200 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:20:55.035Z","log":"2026-11-23T07:20:55.034796 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:21:05.054Z","log":"2026-11-23T07:21:05.054092 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:21:15.072Z","log":"2026-11-23T07:21:15.072695 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:21:25.094Z","log":"2026-11-23T07:21:25.093871 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:21:35.124Z","log":"2026-11-23T07:21:35.123899 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:21:45.144Z","log":"2026-11-23T07:21:45.144434 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:21:55.164Z","log":"2026-11-23T07:21:55.164590 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:22:05.184Z","log":"2026-11-23T07:22:05.183747 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:22:15.202Z","log":"2026-11-23T07:22:15.202560 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:22:25.222Z","log":"2026-11-23T07:22:25.222423 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:22:35.242Z","log":"2026-11-23T07:22:35.241931 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:22:45.261Z","log":"2026-11-23T07:22:45.260846 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:22:55.280Z","log":"2026-11-23T07:22:55.279755 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:23:05.299Z","log":"2026-11-23T07:23:05.299696 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:23:15.320Z","log":"2026-11-23T07:23:15.320388 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:23:25.342Z","log":"2026-11-23T07:23:25.341878 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:23:35.361Z","log":"2026-11-23T07:23:35.361670 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:23:45.379Z","log":"2026-11-23T07:23:45.378920 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:23:55.407Z","log":"2026-11-23T07:23:55.406715 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:24:05.426Z","log":"2026-11-23T07:24:05.426172 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:24:15.444Z","log":"2026-11-23T07:24:15.444401 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:24:25.465Z","log":"2026-11-23T07:24:25.464863 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:24:35.481Z","log":"2026-11-23T07:24:35.481279 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:24:45.498Z","log":"2026-11-23T07:24:45.498557 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:24:55.516Z","log":"2026-11-23T07:24:55.516136 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:25:05.538Z","log":"2026-11-23T07:25:05.537990 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:25:15.555Z","log":"2026-11-23T07:25:15.555383 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:25:25.573Z","log":"2026-11-23T07:25:25.573321 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:25:35.593Z","log":"2026-11-23T07:25:35.592949 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:25:45.610Z","log":"2026-11-23T07:25:45.609809 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:25:55.627Z","log":"2026-11-23T07:25:55.626877 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:26:05.644Z","log":"2026-11-23T07:26:05.643782 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:26:15.660Z","log":"2026-11-23T07:26:15.660347 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:26:25.677Z","log":"2026-11-23T07:26:25.677318 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:26:35.695Z","log":"2026-11-23T07:26:35.695738 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:26:45.713Z","log":"2026-11-23T07:26:45.713015 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:26:55.731Z","log":"2026-11-23T07:26:55.731095 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:27:05.750Z","log":"2026-11-23T07:27:05.750426 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:27:15.767Z","log":"2026-11-23T07:27:15.767500 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:27:25.790Z","log":"2026-11-23T07:27:25.790093 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:27:35.807Z","log":"2026-11-23T07:27:35.806840 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:27:45.825Z","log":"2026-11-23T07:27:45.825567 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:27:55.843Z","log":"2026-11-23T07:27:55.843599 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:28:05.862Z","log":"2026-11-23T07:28:05.862388 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:28:15.880Z","log":"2026-11-23T07:28:15.879872 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:28:25.897Z","log":"2026-11-23T07:28:25.897096 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:28:35.915Z","log":"2026-11-23T07:28:35.915169 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:28:45.932Z","log":"2026-11-23T07:28:45.932106 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:28:55.948Z","log":"2026-11-23T07:28:55.948660 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:29:05.967Z","log":"2026-11-23T07:29:05.967184 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:29:15.984Z","log":"2026-11-23T07:29:15.984454 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:29:26.002Z","log":"2026-11-23T07:29:26.001933 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:29:36.018Z","log":"2026-11-23T07:29:36.018186 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:29:46.034Z","log":"2026-11-23T07:29:46.034738 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:29:56.051Z","log":"2026-11-23T07:29:56.051125 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:30:06.074Z","log":"2026-11-23T07:30:06.073860 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:30:16.093Z","log":"2026-11-23T07:30:16.093384 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:30:26.115Z","log":"2026-11-23T07:30:26.114678 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:30:36.132Z","log":"2026-11-23T07:30:36.132006 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:30:46.153Z","log":"2026-11-23T07:30:46.153040 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:30:56.171Z","log":"2026-11-23T07:30:56.171496 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:31:06.188Z","log":"2026-11-23T07:31:06.188618 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:31:16.207Z","log":"2026-11-23T07:31:16.207266 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:31:26.228Z","log":"2026-11-23T07:31:26.227679 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:31:36.245Z","log":"2026-11-23T07:31:36.245434 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:31:46.264Z","log":"2026-11-23T07:31:46.264530 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:31:56.298Z","log":"2026-11-23T07:31:56.298387 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:32:06.318Z","log":"2026-11-23T07:32:06.318023 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:32:16.338Z","log":"2026-11-23T07:32:16.338448 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:32:26.357Z","log":"2026-11-23T07:32:26.357065 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:32:36.373Z","log":"2026-11-23T07:32:36.373406 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:32:46.391Z","log":"2026-11-23T07:32:46.391111 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:32:56.409Z","log":"2026-11-23T07:32:56.408921 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:33:06.426Z","log":"2026-11-23T07:33:06.425970 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:33:16.446Z","log":"2026-11-23T07:33:16.445797 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:33:26.465Z","log":"2026-11-23T07:33:26.465075 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:33:36.481Z","log":"2026-11-23T07:33:36.480988 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:33:46.499Z","log":"2026-11-23T07:33:46.499136 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:33:56.517Z","log":"2026-11-23T07:33:56.517180 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:34:06.534Z","log":"2026-11-23T07:34:06.534058 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:34:16.550Z","log":"2026-11-23T07:34:16.550636 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:34:26.568Z","log":"2026-11-23T07:34:26.568091 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:34:36.586Z","log":"2026-11-23T07:34:36.586460 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:34:46.604Z","log":"2026-11-23T07:34:46.603815 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:34:56.621Z","log":"2026-11-23T07:34:56.621217 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:35:06.642Z","log":"2026-11-23T07:35:06.642720 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:35:16.662Z","log":"2026-11-23T07:35:16.662162 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:35:26.682Z","log":"2026-11-23T07:35:26.681898 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:35:36.699Z","log":"2026-11-23T07:35:36.699734 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:35:46.716Z","log":"2026-11-23T07:35:46.716322 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:35:56.735Z","log":"2026-11-23T07:35:56.734904 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:36:06.753Z","log":"2026-11-23T07:36:06.753600 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:36:16.770Z","log":"2026-11-23T07:36:16.769899 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:36:26.789Z","log":"2026-11-23T07:36:26.789429 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:36:36.806Z","log":"2026-11-23T07:36:36.805773 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:36:46.822Z","log":"2026-11-23T07:36:46.822226 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:36:56.839Z","log":"2026-11-23T07:36:56.838951 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:37:06.857Z","log":"2026-11-23T07:37:06.856847 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:37:16.878Z","log":"2026-11-23T07:37:16.877949 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:37:26.895Z","log":"2026-11-23T07:37:26.894955 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:37:36.912Z","log":"2026-11-23T07:37:36.912522 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:37:46.930Z","log":"2026-11-23T07:37:46.929883 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:37:56.947Z","log":"2026-11-23T07:37:56.947519 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:38:06.967Z","log":"2026-11-23T07:38:06.967363 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:38:16.985Z","log":"2026-11-23T07:38:16.984902 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:38:27.003Z","log":"2026-11-23T07:38:27.003026 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:38:37.020Z","log":"2026-11-23T07:38:37.020523 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:38:47.036Z","log":"2026-11-23T07:38:47.036363 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:38:57.052Z","log":"2026-11-23T07:38:57.052641 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:39:07.069Z","log":"2026-11-23T07:39:07.069333 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:39:17.085Z","log":"2026-11-23T07:39:17.085698 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:39:27.102Z","log":"2026-11-23T07:39:27.102491 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:39:37.126Z","log":"2026-11-23T07:39:37.125939 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:39:47.146Z","log":"2026-11-23T07:39:47.145770 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:39:57.163Z","log":"2026-11-23T07:39:57.162909 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:40:07.182Z","log":"2026-11-23T07:40:07.181997 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:40:17.201Z","log":"2026-11-23T07:40:17.201124 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:40:27.219Z","log":"2026-11-23T07:40:27.219520 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:40:37.237Z","log":"2026-11-23T07:40:37.237102 [예외-화이트리스트] 10.27.30.62 차단 스킵"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:40:47.254Z","log_time":"2026-11-23T07:40:47.253843","event_type":"해소","c2_dest_ip":"None","web_attacker_ip":"10.27.30.62","threat_score":0,"reasons":"차단→정상 점수 하락(공격 종료), 대응 유지"}
+{"_index":"security-response","@timestamp":"2026-11-23T07:45:37.701Z","log_time":"2026-11-23T07:45:37.701216","event_type":"해소","c2_dest_ip":"None","web_attacker_ip":"HOME_IP","threat_score":0,"reasons":"기록→정상 점수 하락(공격 종료), 대응 유지"}
