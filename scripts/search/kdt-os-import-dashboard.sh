@@ -17,7 +17,8 @@ pattern() {  # $1=원본 ID  $2=인덱스 이름
 }
 pattern 6561d890-9d03-11f1-b843-85da38b1690a nginx-access
 pattern 6bf18890-9d03-11f1-b843-85da38b1690a suricata-eve
-pattern 86615e20-9f89-11f1-b843-85da38b1690a security-response
+# security-response*: 시험 사이에 옮긴 security-response-archive(kdt-os-archive-ip)도 같이 보이게 (R6에서 변경)
+pattern 86615e20-9f89-11f1-b843-85da38b1690a "security-response*"
 
 echo "대시보드 가져오기:"
 osd -X POST "$OSD/api/saved_objects/_import?overwrite=true" --form file=@"$FILE" |
