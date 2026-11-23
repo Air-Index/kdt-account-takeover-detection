@@ -138,3 +138,23 @@
 - Count에 판정이 아닌 줄이 섞이고, Unique count에는 네트워크 경보의 `web_attacker=None`이 IP 하나로 잡힘(R5-07의 3 = 집 IP·10.27.30.62·"None")
 - 재시작하면 메모리의 "이미 보고한 등급"이 비워져 같은 판정(경보 40, 기록 20)이 한 번 더 기록됨 → 재공격 이력 신호(+20)에는 영향 없음(같은 IP)
 - 개선 후보: 판정 줄만 인덱싱(관리 EC2 Fluent Bit에서 event_type 없는 줄 제외), `None` 제외, 시작 시 최근 판정 복원
+
+## R6 — 시나리오 재현 (진행 중, 준비 2026-11-23)
+
+### 준비에서 한 일
+- 보조 도구 3개 추가·설치
+  - `detect/kdt_nacl.py` (관리 EC2): `list` 탐지 deny 규칙과 담당 데몬 / `check` 지금 재시작하면 다시 차단될 대상(세 데몬의 채점 함수를 읽기 전용으로 실행) / `unblock in|out <번호>` 원본 `responder.unblock_*` 그대로 → response.log에 `[UNBLOCK-NACL]`
+  - `scripts/search/kdt-os-archive-ip.sh` → `/usr/local/bin/kdt-os-archive-ip` (검색 EC2): 지정 IP의 대응 기록을 `security-response-archive`로 복사 → 개수 확인 → 삭제. 빈 결과 경로 시험 통과
+  - `scripts/r6/r6.sh` (내 PC): slow-bf / fast-bf / login(토큰은 파일 600, 길이만 출력) / get / upload / marker / ping
+- 출발점: NACL deny 0개, `[계정 65분] 0개`, `재시작 안전`
+- 엔드포인트 사전 확인(Web 내부 127.0.0.1:3000, nginx·탐지 로그에 안 남게): `/api/Users` 200, 비밀번호 변경 200, `/__kdt_rce_simulate` 200, `.php` 업로드 204
+
+### 왜 시험 순서를 나눴나 (코드에서 확인)
+- 공격자 역할은 집 IP 하나(`attacker_ips` = `my_ip`). kdt-detect는 최근 65분을 매번 다시 채점한다(`FETCH_WINDOW_MIN = max(60, 5+60)`)
+- 재공격 이력: security-response에 65분보다 오래된 기록이 있으면 **등급과 상관없이 요청 하나에도 +20**. R4·R5 기록 때문에 집 IP·관리 EC2가 이미 해당됐다 → 계정 시험 전마다 기록 이동
+- 해제 후 재시작하면 다시 채점해서 바로 재차단한다. 재시작하지 않으면 메모리에 "차단함"이 남아 같은 IP를 다시 막지 못한다 → 계정 시험(A·D·E)마다 65분 간격과 재시작
+
+### R6 관찰 (준비 중)
+- `check` 결과 네트워크 보류 경보에 NTP 2건 외에 **IPv6 멀티캐스트 `ff02::2`** 도 C2 후보로 잡힘(40, 차단 보류)
+- 코드: `fetch_recent`·`fetch_events`는 `size 2000` + 오래된 순 → 조회 범위 안에 로그가 2000건을 넘으면 최신 공격부터 빠짐(지금 트래픽에선 문제없음)
+- 코드: upload `_do_block()`은 `block_nacl()` 실패해도 차단한 것으로 기억

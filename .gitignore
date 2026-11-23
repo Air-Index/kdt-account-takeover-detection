@@ -20,3 +20,4 @@ evidence/raw/
 # 기타
 __pycache__/
 *.pyc
+scripts/r6/.up.*
