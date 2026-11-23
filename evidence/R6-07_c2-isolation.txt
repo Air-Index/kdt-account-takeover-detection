@@ -1,0 +1,23 @@
+# R6-07 웹 실행 마커 → C2 연결 시도 → 즉시격리 (2026-11-23, 집 IP HOME, NACL ID 가림, 시각 UTC)
+# 시뮬레이션: 실제 RCE·실제 C2 아님. 203.0.113.77은 문서용 TEST-NET(실제 서버 없음)
+
+## 시간 순서
+01:58:47        집 PC  GET /__kdt_rce_simulate → 200            (nginx-access, src_ip=HOME)
+01:58:49.317    Suricata alert SID 1000210 severity 1             (Web 10.27.20.185 → 203.0.113.77:4555, SYN 1개)
+01:58:52.093    판정 [즉시격리+포렌식] (100)                       ← SYN 뒤 2.8초
+01:58:52.248    [BLOCK-NACL] HOME rule=500                         (공격자 인바운드)
+01:58:52.360    [BLOCK-NACL-OUTBOUND] 203.0.113.77 rule=100        (C2 아웃바운드)
+01:58:52.360    [FORENSICS] dest=203.0.113.77 (forensics.log) / [LOCK-ACCOUNT] HOME (자리표시)
+(Web의 연결 시도 2·3회는 01:58:53·01:58:57 — 아웃바운드 차단 뒤)
+
+## response.log
+2026-11-23T01:58:52.093229 [즉시격리+포렌식] c2=203.0.113.77 web_attacker=HOME (100) | 허용목록 외 목적지 203.0.113.77로 신규 아웃바운드; 고위험 Suricata alert/셸 시그니처: KDT Suspicious Outbound Non-Standard Port (Reverse Shell Behavior); 직전 웹 실행 마커 발견 (src_ip=HOME, uri=/__kdt_rce_simulate)
+2026-11-23T01:58:52.248292 [BLOCK-NACL] HOME rule=500
+2026-11-23T01:58:52.360466 [BLOCK-NACL-OUTBOUND] C2목적지=203.0.113.77 rule=100 nacl=acl-xxxx
+2026-11-23T01:58:52.360811 [LOCK-ACCOUNT] HOME (구현 필요: 애플리케이션 잠금 API 연동)
+
+## 점수 100 = 허용목록 외 20 + 고위험 SID 1000210 60 + 직전 웹 마커 20
+반복 연결(+20)은 없음 — 판정 시점에 이 목적지 이벤트가 alert 1건뿐(원본 팀도 처음 100, 나중 재평가 120)
+
+## suricata-eve (dest_ip=203.0.113.77 전체, 01:59 기준)
+{"src_ip":"10.27.20.185","@timestamp":"2026-11-23T01:58:49.317Z","event_type":"alert","alert":{"severity":1,"signature_id":1000210},"dest_ip":"203.0.113.77","dest_port":4555,"flow":{"pkts_toserver":1}}
