@@ -1,0 +1,5 @@
+index                     docs.count store.size
+nginx-access                      80      107kb
+security-response                137     89.3kb
+security-response-archive         18     28.2kb
+suricata-eve                    8775      2.4mb
