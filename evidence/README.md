@@ -212,6 +212,7 @@
 | I-01 | 2026-11-23 | `I-01_unit-before-after.txt` | 같은 입력을 원본(084671c)·개선 코드에 넣은 결과. 원본: NTP·ff02::2 40점, 하락 시 `[경보]`·`[기록]` 재기록 / 개선: 12/12 |
 | I-02 | 2026-11-23 | `I-02_improvements-live.txt` | 실서버 전/후 — ③ 보류 경보 18 → 0, ① 해제 → 재공격 재차단 → 재시작 restored=0 |
 | I-03 | 2026-11-23 | 서버 단위테스트 (`I-03_server-unit-12of12.png`) | 관리 EC2 .venv(Python 3.12)에서 `test_improvements.py` 12/12 |
+| I-04 | 2026-11-23 | ③ 보류 경보가 끊기는 그래프 (`I-04_discover-hold-alerts-stop.png`) | Discover `security-response*`, `event_type:"경보-차단보류"`, 14:50~15:15 KST: **18 hits**가 모두 14:55:53~15:00:24(원본 코드 부팅 직후)에 몰려 있고, 개선 코드 배포(15:03:45) 이후 15:15까지 **0건**. 목적지는 NTP 서버들·43.202.71.135·ff02::2 |
 | I-05 | 2026-11-23 | 개선 코드로 부팅 (서버 집계, 텍스트) | EC2 시작 후 06:54:58 세 데몬 기동 → 8분간 보류 경보 **0건**, 같은 시간 NTP flow 252건. 개선 전 부팅(05:55:11) 8분 18건과 같은 조건 — 두 번째 '후' 표본 |
 | I-06 | 2026-11-23 | ① 실서버 로그 (`I-06_unblock-rearm-restart.png`) ⚠️ 집 IP 가릴 것 | 06:04:26 허니토큰 차단 rule 100 → 06:04:45 해제·`[UNBLOCK-RECORD]` → 0.7초 뒤 `[UNBLOCK-ACK]` → 06:05:06 재공격 **rule 101 재차단** → 06:05:38 해제 → 0.75초 뒤 재시작 `restored=0` |
 | I-07 | 2026-11-23 | 코드 변경 요약 (`I-07_code-diff-stat.png`) | `git diff --stat 084671c 0bbbd24 -- detect/` — 10개 파일, +458 / -42 (새 파일 3: response_policy·unblock_state·test_improvements) |
