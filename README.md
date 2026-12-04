@@ -20,8 +20,8 @@ flowchart LR
     A[공격자 / 시험 IP] -->|HTTP| S[Suricata EC2<br/>NAT·DNAT 관문 + IDS]
     S -->|DNAT, 출발지 유지| W[Web EC2<br/>Nginx → Juice Shop]
     W -->|아웃바운드도 관문 경유| S
-    S -. eve.json .-> F1[Fluent Bit]
-    W -. access.log JSON .-> F2[Fluent Bit]
+    S -.->|eve.json| F1[Fluent Bit]
+    W -.->|access.log JSON| F2[Fluent Bit]
     F1 --> O[(OpenSearch 2.19<br/>+ Dashboards)]
     F2 --> O
     O --> M[관리 EC2<br/>탐지 데몬 3개]
