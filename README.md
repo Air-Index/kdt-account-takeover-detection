@@ -17,17 +17,35 @@ Nginx(웹 요청)·Suricata(네트워크·요청 본문)·대응 기록, 세 계
 
 ```mermaid
 flowchart TB
-    A[공격자 / 시험 IP] -->|HTTP| S[Suricata EC2<br/>NAT·DNAT 관문 + IDS]
-    S -->|DNAT, 출발지 유지| W[Web EC2<br/>Nginx → Juice Shop]
-    W -->|아웃바운드도 관문 경유| S
-    S -.->|eve.json| F1[Fluent Bit]
-    W -.->|access.log JSON| F2[Fluent Bit]
-    F1 --> O[(OpenSearch 2.19<br/>+ Dashboards)]
-    F2 --> O
-    O --> M[관리 EC2<br/>탐지 데몬 3개]
-    M -->|response.log| F3[Fluent Bit] --> O
-    M -->|deny 규칙 생성·삭제<br/>IAM 역할, Web NACL만 허용| N[Web 서브넷 NACL]
+    A[공격자 / 시험 IP] -->|HTTP| IGW[인터넷 게이트웨이]
+
+    subgraph VPC["VPC 10.27.0.0/16"]
+        subgraph EXT["external 10.27.10.0/24 · IGW 직결"]
+            S[Suricata EC2 + EIP<br/>NAT·DNAT 관문 + IDS<br/>Fluent Bit]
+        end
+        subgraph MGMT["mgmt 10.27.30.0/24 · IGW 직결"]
+            M[관리 EC2<br/>탐지 데몬 3개<br/>Fluent Bit]
+        end
+        subgraph WEB["web 10.27.20.0/24 · 나가는 길은 Suricata 경유"]
+            N[Web 서브넷 NACL]
+            W[Web EC2<br/>Nginx → Juice Shop<br/>Fluent Bit]
+        end
+        subgraph SEARCH["search 10.27.40.0/24 · 나가는 길은 Suricata 경유"]
+            O[(OpenSearch 2.19<br/>+ Dashboards)]
+        end
+    end
+
+    IGW --> S
+    S -->|DNAT, 출발지 유지| W
+    W -->|나가는 트래픽도 관문 경유| S
+    S -.->|eve.json| O
+    W -.->|access.log JSON| O
+    M -.->|response.log| O
+    O -->|최근 이벤트 조회| M
+    M -->|deny 규칙 생성·삭제<br/>IAM 역할, Web NACL만 허용| N
 ```
+
+Web·search 서브넷에는 인터넷 게이트웨이로 가는 경로가 없다. 라우팅 테이블 `kdt-rt-via-suricata`가 `0.0.0.0/0`을 Suricata로 보내므로, 들어오는 요청(DNAT)과 나가는 연결 모두 관문에서 검사된다.
 
 | 구성 요소 | 내용 |
 |---|---|
