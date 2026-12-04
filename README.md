@@ -16,7 +16,7 @@ Nginx(웹 요청)·Suricata(네트워크·요청 본문)·대응 기록, 세 계
 ## 구성
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[공격자 / 시험 IP] -->|HTTP| S[Suricata EC2<br/>NAT·DNAT 관문 + IDS]
     S -->|DNAT, 출발지 유지| W[Web EC2<br/>Nginx → Juice Shop]
     W -->|아웃바운드도 관문 경유| S
